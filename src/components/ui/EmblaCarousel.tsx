@@ -1,9 +1,11 @@
+import { useLanguage } from "../../contexts/language/LanguageContext"
 import useEmblaCarousel from 'embla-carousel-react'
 import { CustomCard } from '../common/CustomCard'
 import { SELECTED_WORKS } from '../../constants/data.constants'
 import { MdKeyboardArrowRight } from "react-icons/md";
 
 export function EmblaCarousel() {
+    const { messages } = useLanguage()
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
 
     const goToPrev = () => emblaApi?.scrollPrev()
@@ -12,8 +14,8 @@ export function EmblaCarousel() {
 
 
     return (
-        <div className="flex flex-col embla items-center" >
-            <div className="overflow-hidden lg:w-10/11" ref={emblaRef}>
+        <div className="flex flex-col embla items-center lg:w-full" >
+            <div className="overflow-hidden lg:w-full" ref={emblaRef}>
                 <div className="flex touch-pan-y pich-zoom gap-8">
                     {
                         SELECTED_WORKS.map((film) => (
@@ -21,9 +23,9 @@ export function EmblaCarousel() {
                             <div key={film.id} className="flex flex-[0_0_55%] gap-12 border border-border rounded-2xl p-4 shrink-0 ">
                                 <CustomCard id={film.id} title={film.title} url={film.img} description={film.description} size='large' type="vertical" />
                                 <div className="flex flex-col gap-4 items-center justify-center">
-                                    <h2 className="text-3xl font-serif tet-satrt w-full text-title">{film.title}</h2>
-                                    <p className="text-foreground max-w-2xs">{film.largeDescription}</p>
-                                    <p className="text-left w-full">Directed by {film.director}</p>
+                                    <h2 className="text-3xl lg:text-2xl font-serif tet-satrt w-full text-title">{film.title}</h2>
+                                    <p className="text-foreground max-w-2xs">{messages.projects[film.id]?.detail ?? film.largeDescription}</p>
+                                    <p className="text-left w-full">{messages.ui.directedBy} {film.director === "TBA" ? messages.ui.tba : film.director}</p>
                                 </div>
                             </div>
 
@@ -32,11 +34,21 @@ export function EmblaCarousel() {
                 </div>
             </div>
 
-            {/* Optional: Add navigation controls here */}
-            <div className='flex w-full justify-center gap-4 py-4'>
-                <MdKeyboardArrowRight size={20} color='#6f6b66' className='rotate-180 cursor-pointer border border-muted rounded-full' stroke='#6f6b66' onClick={goToPrev} />
-                <MdKeyboardArrowRight size={20} color='#6f6b66' className='cursor-pointer border border-muted rounded-full' stroke='#6f6b66' onClick={goToNext} />
-
+            <div className="flex w-full justify-center gap-4 py-4">
+                {[
+                    { label: messages.ui.previous, action: goToPrev, previous: true },
+                    { label: messages.ui.next, action: goToNext, previous: false },
+                ].map(({ label, action, previous }) => (
+                    <button
+                        key={label}
+                        type="button"
+                        aria-label={label}
+                        onClick={action}
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-muted text-muted transition-[color,background-color,border-color,transform] duration-300 ease-out hover:cursor-pointer hover:border-foreground hover:bg-border hover:text-foreground active:scale-[0.98] active:bg-shert focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transform-none motion-reduce:transition-none"
+                    >
+                        <MdKeyboardArrowRight size={20} className={previous ? "rotate-180" : undefined} aria-hidden="true" />
+                    </button>
+                ))}
             </div>
         </div>
     )

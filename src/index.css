@@ -12,6 +12,7 @@
   --color-muted: #6b6b6b;
   --color-border: #252525;
   --color-title: #d6d1d1;
+  --color-hero-rose: #35101b;
   --color-card: #141414;
   --color-overlay: rgba(12, 12, 12, 0.72);
 
@@ -30,6 +31,13 @@
   --color-title: #29445a;
   --color-card: #ffffff;
   --color-overlay: rgba(245, 243, 239, 0.82);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --desktop-gutter: clamp(48px, 5vw, 112px);
+    --desktop-heading-size: clamp(2.75rem, 3.3vw, 3.5rem);
+  }
 }
 
 html {

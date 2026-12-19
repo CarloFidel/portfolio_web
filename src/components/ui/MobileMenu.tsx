@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { useNavigate } from 'react-router'
 import {
     MOBILE_MENU_CONTAINER_VARIANTS,
     MOBILE_MENU_ITEM_VARIANTS,
@@ -13,6 +14,7 @@ interface MobilMenuProps {
 
 
 export const MobileMenu = ({ menuOpen, setMenuOpen, NAV_LINKS }: MobilMenuProps) => {
+    const navigate = useNavigate()
 
     return (
         <AnimatePresence>
@@ -29,16 +31,10 @@ export const MobileMenu = ({ menuOpen, setMenuOpen, NAV_LINKS }: MobilMenuProps)
                             href={link.href}
                             className="block px-6 py-4 text-sm text-title bg-background/50 text-center font-light uppercase border-b border-border leading-2.5"
                             onClick={(event) => {
-                                setMenuOpen(false)
-
-                                const target = new URL(link.href, window.location.origin)
-                                if (!target.hash || target.pathname !== window.location.pathname) return
-
-                                event.preventDefault()
-                                window.history.pushState(null, "", `${target.pathname}${target.search}${target.hash}`)
-                                requestAnimationFrame(() => {
-                                    document.querySelector(target.hash)?.scrollIntoView({ behavior: "smooth", block: "start" })
-                                })
+                                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                                event.preventDefault();
+                                setMenuOpen(false);
+                                navigate(link.href);
                             }}
                             variants={MOBILE_MENU_ITEM_VARIANTS}              >
                             {link.label}

@@ -1,31 +1,44 @@
-import { POSTERS } from "../../constants/data.constants"
+import { useLanguage } from "../../contexts/language/LanguageContext"
+import { POSTERS, type PosterTitle } from "../../constants/data.constants"
 import { VideoPlayer } from "../ui/VideoPlayer"
 
-const poster = POSTERS.find((poster) => poster.title === 'Hvíla')
-const url = poster?.img
-const title = poster?.title
-
 interface Props {
+
+    section: "scoring" | "orchestral"
     videoUrl: string
+    workTitle: PosterTitle
 }
 
 
-export const VideoSection = ({ videoUrl }: Props) => {
+
+export const VideoSection = ({ section, videoUrl, workTitle }: Props) => {
+
+    const { messages } = useLanguage()
+    const poster = POSTERS.find((poster) => poster.title === workTitle)
+    const url = poster?.img
+    const title = poster?.title
+
     return (
-        <section className="w-full">
-            <h2 className='font-serif text-4xl md:text-7xl text-title mt-4'>
-                Scoring
+        <section className="w-full px-4 md:px-0 lg:px-[var(--desktop-gutter)] mt-8">
+            <h2 className='font-serif text-3xl md:text-7xl lg:text-[length:var(--desktop-heading-size)] text-title'>
+                {messages.video[section].title.toUpperCase()}
             </h2>
-            <figure className="relative w-full mt-4 flex flex-col justify-center">
+            {section === "orchestral" && (
+                <p className="mt-1 text-xs text-muted md:text-sm">
+                    {messages.video.orchestral.subtitle}
+                </p>
+            )}
+            <figure className="relative w-full mt-2 flex flex-col justify-center">
                 <VideoPlayer videoUrl={videoUrl} />
-                <figcaption className="mt-3 text-sm text-muted w-full text-start">
-                    Trail of Light — Berlin International Film Scoring Competition 2024.
-                    <span> Music by Carlo Fidel Taboada.</span>
+                <figcaption className="mt-3 text-sm text-muted w-full text-center">
+                    {section === "scoring" && messages.video.scoring.caption}
+                    <span className="block text-center text-muted text-[11px] mt-2"> {messages.video.credit}</span>
                 </figcaption>
-                <div className="absolute top-7 right-2 w-fit  opacity-80 rounded-2xl backdrop-blur-2xl ">
+                <div className="absolute top-2 right-2 w-fit  opacity-80 rounded-2xl backdrop-blur-2xl ">
                     <img
                         src={url}
                         title={title}
+                        alt={title ?? ""}
                         className=" block w-15 h-full object-contain rounded-2xl shadow-2xl
                         transition-transform duration-700
                          group-hover:scale-105"

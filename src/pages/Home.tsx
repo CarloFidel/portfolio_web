@@ -11,11 +11,19 @@ const Home = () => {
     <>
       <HeroSection />
       {/* <StatsSection /> */}
-      <VideoSection videoUrl={MEDIA_PATHS.VIDEO_LANDING} />
+      <VideoSection
+        section="orchestral"
+        videoUrl={MEDIA_PATHS.VIDEO_BRATISLAVA}
+        workTitle="Stille"
+      />
       <SelectedWorksSection />
       <AboutSection />
       {/* <MiscellaneousSection /> */}
-      <VideoSection videoUrl={MEDIA_PATHS.VIDEO_SONGWRIGTER} />
+      <VideoSection
+        section="scoring"
+        videoUrl={MEDIA_PATHS.VIDEO_LANDING}
+        workTitle='Hvíla'
+      />
       <FormSection />
     </>
 

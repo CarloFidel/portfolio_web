@@ -1,0 +1,163 @@
+{
+  "languageName": "Español",
+  "nav": {
+    "about": "Sobre mí",
+    "work": "Proyectos",
+    "dossier": "Dosier",
+    "contact": "Contacto",
+    "songs": "Canciones"
+  },
+  "ui": {
+    "language": "Elegir idioma",
+    "menu": "Abrir o cerrar menú",
+    "previous": "Proyecto anterior",
+    "next": "Proyecto siguiente",
+    "details": "Detalles",
+    "viewProject": "Ver proyecto",
+    "back": "Volver a proyectos seleccionados",
+    "backShort": "Volver",
+    "notFound": "Proyecto no encontrado",
+    "description": "Descripción",
+    "director": "Dirección",
+    "directedBy": "Dirigido por",
+    "tba": "Por anunciar",
+    "backToGallery": "Volver a proyectos",
+    "year": "Año"
+  },
+  "hero": {
+    "title": "Música que vive dentro del silencio.",
+    "role": "Compositor de cine / Cantautor",
+    "secondLead": "Bandas sonoras y ",
+    "secondEmphasis": "canciones íntimas."
+  },
+  "sections": {
+    "selected": "Proyectos seleccionados",
+    "projects": "proyectos",
+    "about": "Componer para los espacios entre palabras",
+    "contact": "Hagamos música",
+    "gallery": "Todos los proyectos",
+    "viewAll": "Ver todos los proyectos"
+  },
+  "about": {
+    "p1": "Soy Erik Lindström, compositor de cine afincado en Estocolmo. Mi trabajo abarca texturas orquestales, de cámara y electrónicas, al servicio de la narrativa y la contención. Creo que la banda sonora más poderosa suele ser la que el público no percibe conscientemente.",
+    "p2": "Me formé en la Real Escuela Superior de Música de Estocolmo y después en Berklee College of Music. Durante los últimos nueve años he creado música para algunos de los directores más reconocidos de Escandinavia. Mis bandas sonoras se han presentado en Cannes, la Berlinale y Sundance.",
+    "p3": "Trabajo estrechamente con los directores desde el desarrollo inicial hasta la mezcla final, creando una identidad musical propia para cada proyecto."
+  },
+  "video": {
+    "scoring": {
+      "title": "Bandas sonoras",
+      "caption": "Trail of Light — Concurso Internacional de Música de Cine de Berlín 2024."
+    },
+    "orchestral": {
+      "title": "Sesión orquestal",
+      "caption": "Orquesta Sinfónica de Bratislava.",
+      "subtitle": "Con la Orquesta Sinfónica de Bratislava."
+    },
+    "credit": "Música de Carlo Fidel Taboada."
+  },
+  "form": {
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "category": "Tipo de proyecto",
+    "message": "Mensaje",
+    "namePlaceholder": "Tu nombre",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "categoryPlaceholder": "Selecciona una categoría",
+    "messagePlaceholder": "Cuéntame sobre tu proyecto",
+    "send": "Enviar formulario",
+    "sending": "Enviando…",
+    "success": "¡Tu mensaje se ha enviado! Gracias.",
+    "categories": {
+      "feature_film": "Largometraje",
+      "short_film": "Cortometraje",
+      "documentary": "Documental",
+      "video_game": "Videojuego"
+    }
+  },
+  "validation": {
+    "nameMin": "El nombre debe tener al menos 2 caracteres.",
+    "nameMax": "El nombre debe tener como máximo 100 caracteres.",
+    "emailInvalid": "Introduce un correo electrónico válido.",
+    "emailMax": "El correo electrónico es demasiado largo.",
+    "categoryMin": "Selecciona una categoría.",
+    "categoryMax": "La categoría es demasiado larga.",
+    "messageMin": "El mensaje debe tener al menos 10 caracteres.",
+    "messageMax": "El mensaje debe tener como máximo 5000 caracteres.",
+    "fallback": "Comprueba este campo."
+  },
+  "errors": {
+    "connection": "No se pudo conectar. Comprueba tu conexión e inténtalo de nuevo.",
+    "invalid": "Comprueba los datos del formulario e inténtalo de nuevo.",
+    "server": "No se pudo enviar el mensaje. Inténtalo más tarde.",
+    "unknown": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "location": "Barcelona, España"
+  },
+  "projects": {
+    "hvila": {
+      "description": "Un camino tranquilo se abre bajo una bóveda de árboles oscuros y atentos.",
+      "detail": "Hvíla sigue un camino tranquilo bajo una bóveda de árboles oscuros. La música construye una sensación contenida de anticipación, equilibrando la amplitud del viaje con el peso oculto de lo que queda fuera de campo.",
+      "alt": "Camino dramático bordeado de árboles oscuros"
+    },
+    "skuggi": {
+      "description": "Un viaje solitario por un bosque silencioso al anochecer.",
+      "detail": "Skuggi sigue a una figura solitaria por un bosque al anochecer, donde la luz menguante y las largas sombras vuelven el viaje hacia el interior. La partitura explora el espacio entre la incertidumbre y la calma.",
+      "alt": "Figura solitaria entre árboles al anochecer"
+    },
+    "nacht": {
+      "description": "Un encuentro nocturno bajo la luz solitaria de una gasolinera.",
+      "detail": "Nacht captura la quietud de un encuentro nocturno bajo la luz de una gasolinera. Texturas escasas y armonías lejanas crean un instante suspendido en el que el aislamiento se vuelve íntimo.",
+      "alt": "Gasolinera iluminada de noche por una sola luz"
+    },
+    "stille": {
+      "description": "Una silueta solitaria suspendida en un paisaje vasto y silencioso.",
+      "detail": "Stille estudia la distancia, el silencio y la frágil presencia de una figura en un paisaje abierto. Su lenguaje orquestal crece lentamente y revela la emoción con contención.",
+      "alt": "Silueta solitaria frente a un paisaje vacío"
+    },
+    "fjord": {
+      "description": "Un recorrido atmosférico entre montañas, nubes y niebla cambiante.",
+      "detail": "Fjord recorre un paisaje de montañas, nubes y niebla. La música sigue sus contornos cambiantes con pasajes amplios y atmosféricos que sugieren la escala de la naturaleza y la intimidad de recorrerla.",
+      "alt": "Montaña envuelta en nubes blancas y niebla"
+    },
+    "skog": {
+      "description": "Un paseo solitario entre las texturas profundas de un bosque nocturno.",
+      "detail": "Skog explora el ritmo de un viaje solitario por un bosque de noche. Texturas ambientales, pulsos sutiles y capas sonoras reflejan el movimiento entre ramas, sombras y claros.",
+      "alt": "Ciclista solitario en un bosque oscuro de noche"
+    },
+    "drift": {
+      "description": "Un estudio de sombras, movimiento y atmósfera cinematográfica.",
+      "detail": "Drift es un estudio cinematográfico abstracto del movimiento y la sombra. Su música deja que fragmentos sonoros se reúnan, se separen y formen una atmósfera en constante movimiento.",
+      "alt": "Composición cinematográfica abstracta y oscura"
+    },
+    "echo": {
+      "description": "Una pieza de cámara íntima marcada por la memoria y los ecos.",
+      "detail": "Echo convierte la memoria en un lenguaje íntimo de cámara. Pequeños gestos y repeticiones evocan una habitación vacía, donde el pasado permanece en cada sonido que vuelve.",
+      "alt": "Cartel de cine de ambiente melancólico en una pared"
+    }
+  },
+  "misc": {
+    "instrumentation": "Instrumentación",
+    "instruments": "Orquesta · Cámara · Electrónica",
+    "based": "Ubicación",
+    "location": "Barcelona, España",
+    "languages": "Idiomas",
+    "spoken": "Sueco · Inglés · Alemán",
+    "available": "Disponibilidad",
+    "worldwide": "En todo el mundo"
+  },
+  "stats": {
+    "films": "Películas musicalizadas",
+    "awards": "Premios",
+    "experience": "Experiencia",
+    "years": "9 años"
+  },
+  "scoreCategories": {
+    "original": "Banda sonora original",
+    "soundDesign": "Banda sonora original y diseño sonoro",
+    "orchestral": "Partitura orquestal",
+    "ambient": "Partitura y texturas ambientales",
+    "chamber": "Partitura de cámara"
+  }
+}

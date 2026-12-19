@@ -1,19 +1,26 @@
-import { CustomForm } from "../common/CustomForm"
+import { useLanguage } from "../../contexts/language/LanguageContext";
+import { useSendForm } from "../../hooks/useSendForm";
+import { CustomForm } from "../common/CustomForm";
+import { Loader } from "../ui/Loader";
 
 export const FormSection = () => {
-    return (
-        <section className="flex flex-col gap-4 px-6 md:px-10 max-w-6xl mx-auto" id="contact">
-            <h2 className='font-serif text-5xl md:text-5xl text-title text-center'>
-                Let's make something
-                worth remembering.
-            </h2>
+    const { messages } = useLanguage();
+    const { submit, reset, isPending, isSuccess, isError, errorMessage } = useSendForm();
 
-            <div className="grid grid-cols-2 justify-center items-center">
-                <CustomForm className="w-full" />
-                <div className='hidden bg-cover aspect-square md:block mask-b-from-2 mask-t-from-60% mask-r-from-1.5 mask-l-from-40'
-                >
-                </div>
-            </div>
+    return (
+        <section className="scroll-mt-20 flex flex-col gap-4 px-6 md:px-10 lg:px-[var(--desktop-gutter)] w-full justify-center items-center mt-12" id="contact">
+            <h2 className="font-serif text-3xl md:text-7xl lg:text-[length:var(--desktop-heading-size)] text-title text-center">
+                {messages.sections.contact.toUpperCase()}
+            </h2>
+            <CustomForm
+                className="w-full lg:max-w-3xl"
+                submit={submit}
+                onEdit={() => { if (isSuccess || isError) reset(); }}
+                isPending={isPending}
+            />
+            {isPending && <div role="status" aria-label={messages.form.sending}><Loader /></div>}
+            {isSuccess && <p role="status" className="text-foreground">{messages.form.success}</p>}
+            {isError && <p role="alert" className="text-red-500">{errorMessage}</p>}
         </section>
-    )
-}
+    );
+};

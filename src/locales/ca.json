@@ -1,0 +1,163 @@
+{
+  "languageName": "Català",
+  "nav": {
+    "about": "Sobre mi",
+    "work": "Projectes",
+    "dossier": "Dossier",
+    "contact": "Contacte",
+    "songs": "Cançons"
+  },
+  "ui": {
+    "language": "Tria l’idioma",
+    "menu": "Obre o tanca el menú",
+    "previous": "Projecte anterior",
+    "next": "Projecte següent",
+    "details": "Detalls",
+    "viewProject": "Veure projecte",
+    "back": "Torna als projectes seleccionats",
+    "backShort": "Torna",
+    "notFound": "Projecte no trobat",
+    "description": "Descripció",
+    "director": "Direcció",
+    "directedBy": "Dirigit per",
+    "tba": "Per anunciar",
+    "backToGallery": "Torna als projectes",
+    "year": "Any"
+  },
+  "hero": {
+    "title": "Música que viu dins del silenci.",
+    "role": "Compositor de cinema / Cantautor",
+    "secondLead": "Bandes sonores i ",
+    "secondEmphasis": "cançons íntimes."
+  },
+  "sections": {
+    "selected": "Projectes seleccionats",
+    "projects": "projectes",
+    "about": "Compondre per als espais entre paraules",
+    "contact": "Fem música",
+    "gallery": "Tots els projectes",
+    "viewAll": "Veure tots els projectes"
+  },
+  "about": {
+    "p1": "Soc Erik Lindström, compositor de cinema establert a Estocolm. El meu treball abasta textures orquestrals, de cambra i electròniques, al servei de la narrativa i la contenció. Crec que la banda sonora més poderosa sovint és la que el públic no percep conscientment.",
+    "p2": "Em vaig formar a l’Escola Superior Reial de Música d’Estocolm i després al Berklee College of Music. Durant els darrers nou anys he creat música per a alguns dels directors més reconeguts d’Escandinàvia. Les meves bandes sonores s’han presentat a Canes, la Berlinale i Sundance.",
+    "p3": "Treballo estretament amb els directors des del desenvolupament inicial fins a la mescla final, creant una identitat musical pròpia per a cada projecte."
+  },
+  "video": {
+    "scoring": {
+      "title": "Bandes sonores",
+      "caption": "Trail of Light — Concurs Internacional de Música de Cinema de Berlín 2024."
+    },
+    "orchestral": {
+      "title": "Sessió orquestral",
+      "caption": "Orquestra Simfònica de Bratislava.",
+      "subtitle": "Amb l’Orquestra Simfònica de Bratislava."
+    },
+    "credit": "Música de Carlo Fidel Taboada."
+  },
+  "form": {
+    "name": "Nom",
+    "email": "Correu electrònic",
+    "category": "Tipus de projecte",
+    "message": "Missatge",
+    "namePlaceholder": "El teu nom",
+    "emailPlaceholder": "tu@exemple.com",
+    "categoryPlaceholder": "Selecciona una categoria",
+    "messagePlaceholder": "Explica’m el teu projecte",
+    "send": "Envia el formulari",
+    "sending": "S’està enviant…",
+    "success": "El missatge s’ha enviat. Gràcies!",
+    "categories": {
+      "feature_film": "Llargmetratge",
+      "short_film": "Curtmetratge",
+      "documentary": "Documental",
+      "video_game": "Videojoc"
+    }
+  },
+  "validation": {
+    "nameMin": "El nom ha de tenir almenys 2 caràcters.",
+    "nameMax": "El nom ha de tenir com a màxim 100 caràcters.",
+    "emailInvalid": "Introdueix un correu electrònic vàlid.",
+    "emailMax": "El correu electrònic és massa llarg.",
+    "categoryMin": "Selecciona una categoria.",
+    "categoryMax": "La categoria és massa llarga.",
+    "messageMin": "El missatge ha de tenir almenys 10 caràcters.",
+    "messageMax": "El missatge ha de tenir com a màxim 5000 caràcters.",
+    "fallback": "Comprova aquest camp."
+  },
+  "errors": {
+    "connection": "No s’ha pogut connectar. Comprova la connexió i torna-ho a provar.",
+    "invalid": "Comprova les dades del formulari i torna-ho a provar.",
+    "server": "No s’ha pogut enviar el missatge. Torna-ho a provar més tard.",
+    "unknown": "Alguna cosa ha fallat. Torna-ho a provar."
+  },
+  "footer": {
+    "rights": "Tots els drets reservats.",
+    "location": "Barcelona, Espanya"
+  },
+  "projects": {
+    "hvila": {
+      "description": "Un camí tranquil s’obre sota una volta d’arbres foscos i atents.",
+      "detail": "Hvíla segueix un camí tranquil sota una volta d’arbres foscos. La música crea una anticipació continguda, equilibrant l’amplitud del viatge amb el pes ocult del que queda fora de camp.",
+      "alt": "Camí dramàtic vorejat d’arbres foscos"
+    },
+    "skuggi": {
+      "description": "Un viatge solitari per un bosc silenciós al capvespre.",
+      "detail": "Skuggi segueix una figura solitària per un bosc al capvespre, on la llum minvant i les ombres allargades porten el viatge cap a l’interior. La partitura explora l’espai entre la incertesa i la calma.",
+      "alt": "Figura solitària entre arbres al capvespre"
+    },
+    "nacht": {
+      "description": "Una trobada nocturna sota la llum solitària d’una benzinera.",
+      "detail": "Nacht captura la quietud d’una trobada nocturna sota la llum d’una benzinera. Textures escasses i harmonies llunyanes creen un instant suspès en què l’aïllament es torna íntim.",
+      "alt": "Benzinera il·luminada de nit per una sola llum"
+    },
+    "stille": {
+      "description": "Una silueta solitària suspesa en un paisatge vast i silenciós.",
+      "detail": "Stille estudia la distància, el silenci i la presència fràgil d’una figura en un paisatge obert. El llenguatge orquestral creix lentament i revela l’emoció amb contenció.",
+      "alt": "Silueta solitària davant d’un paisatge buit"
+    },
+    "fjord": {
+      "description": "Un recorregut atmosfèric entre muntanyes, núvols i boira canviant.",
+      "detail": "Fjord recorre un paisatge de muntanyes, núvols i boira. La música en segueix els contorns canviants amb passatges amplis i atmosfèrics que suggereixen l’escala de la natura i la intimitat de recórrer-la.",
+      "alt": "Muntanya envoltada de núvols blancs i boira"
+    },
+    "skog": {
+      "description": "Un passeig solitari per les textures profundes d’un bosc nocturn.",
+      "detail": "Skog explora el ritme d’un viatge solitari per un bosc de nit. Textures ambientals, polsos subtils i capes sonores reflecteixen el moviment entre branques, ombres i clarianes.",
+      "alt": "Ciclista solitari en un bosc fosc de nit"
+    },
+    "drift": {
+      "description": "Un estudi d’ombres, moviment i atmosfera cinematogràfica.",
+      "detail": "Drift és un estudi cinematogràfic abstracte del moviment i l’ombra. La música deixa que fragments sonors s’apleguin, se separin i formin una atmosfera en moviment constant.",
+      "alt": "Composició cinematogràfica abstracta i fosca"
+    },
+    "echo": {
+      "description": "Una peça de cambra íntima marcada per la memòria i els ecos.",
+      "detail": "Echo converteix la memòria en un llenguatge íntim de cambra. Petits gestos i repeticions evoquen una habitació buida, on el passat roman en cada so que torna.",
+      "alt": "Cartell de cinema d’ambient malenconiós en una paret"
+    }
+  },
+  "misc": {
+    "instrumentation": "Instrumentació",
+    "instruments": "Orquestra · Cambra · Electrònica",
+    "based": "Ubicació",
+    "location": "Barcelona, Espanya",
+    "languages": "Idiomes",
+    "spoken": "Suec · Anglès · Alemany",
+    "available": "Disponibilitat",
+    "worldwide": "Arreu del món"
+  },
+  "stats": {
+    "films": "Pel·lícules musicades",
+    "awards": "Premis",
+    "experience": "Experiència",
+    "years": "9 anys"
+  },
+  "scoreCategories": {
+    "original": "Banda sonora original",
+    "soundDesign": "Banda sonora original i disseny sonor",
+    "orchestral": "Partitura orquestral",
+    "ambient": "Partitura i textures ambientals",
+    "chamber": "Partitura de cambra"
+  }
+}
