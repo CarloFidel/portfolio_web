@@ -1,10 +1,17 @@
 import { use } from "react";
 import { MEDIA_PATHS } from "../../constants/assets.constants";
-import { MISCELLANEOUS } from "../../constants/miscellaneous.constants";
+import { useLanguage } from "../../contexts/language/LanguageContext";
 import { ThemeContext } from "../../contexts/theme/Theme.context";
 
 export const MiscellaneousSection = () => {
 
+  const { messages } = useLanguage();
+  const items = [
+    [messages.misc.instrumentation, messages.misc.instruments],
+    [messages.misc.based, messages.misc.location],
+    [messages.misc.languages, messages.misc.spoken],
+    [messages.misc.available, messages.misc.worldwide],
+  ];
   const themeContext = use(ThemeContext)
   const { theme } = themeContext
 
@@ -25,15 +32,15 @@ export const MiscellaneousSection = () => {
 
         {/* Contenido sin máscara */}
         <div className="relative grid grid-cols-2 w-full h-full items-center justify-center">
-          {MISCELLANEOUS.map((item, index) => (
+          {items.map(([label, value], index) => (
             <div
               key={index}
               className="flex flex-col gap-2 py-6 w-full text-center"
             >
               <h3 className="font-sans text-small uppercase text-muted">
-                {item.label}
+                {label}
               </h3>
-              <p className="font-extralight">{item.value}</p>
+              <p className="font-extralight">{value}</p>
             </div>
           ))}
         </div>

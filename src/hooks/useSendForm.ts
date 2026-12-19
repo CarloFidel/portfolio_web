@@ -1,33 +1,20 @@
-import { useEffect, useState } from "react"
-import { useMutationContactForm } from "./useMutationContactForm"
-import { getAxiosError } from "../service/getAxiosError"
-import { errorMessageMapperContactForm } from "../utility/error.message.mapper"
+import { useLanguage } from "../contexts/language/LanguageContext";
+import { useMutationContactForm } from "./useMutationContactForm";
+import { getAxiosError } from "../service/getAxiosError";
+import { errorMessageMapperContactForm } from "../utility/error.message.mapper";
 
 export const useSendForm = () => {
-    const { mutate, isError, isPending, isSuccess, error, data } = useMutationContactForm()
-    const [showPopUp, setShowPopUp] = useState(true)
-  
-  
-    useEffect(() => {
-      if (!isSuccess || !data) return
-    }, [isSuccess, data])
-  
-    useEffect(() => {
-      if (isError) {
-        setShowPopUp(true)
-      }
-    }, [isError])
-  
-    const errorMessageFromServer = getAxiosError(error)
-    const errorMessage = errorMessageMapperContactForm(errorMessageFromServer)
-  
+    const { messages } = useLanguage();
+    const mutation = useMutationContactForm();
+
     return {
-        mutate,
-        isError,
-        isPending,
-        isSuccess,
-        errorMessage,
-        showPopUp,
-        setShowPopUp
-    }
-}
+        submit: mutation.mutateAsync,
+        reset: mutation.reset,
+        isPending: mutation.isPending,
+        isSuccess: mutation.isSuccess,
+        isError: mutation.isError,
+        errorMessage: mutation.isError
+            ? messages.errors[errorMessageMapperContactForm(getAxiosError(mutation.error))]
+            : "",
+    };
+};

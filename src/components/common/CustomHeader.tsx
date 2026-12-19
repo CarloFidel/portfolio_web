@@ -1,14 +1,14 @@
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
+import { Link } from "react-router";
 import { MorphIcon, } from "morphicons/react";
 import { Globe, Map, Menu, Moon, Sun, X } from "lucide"; // data, not components
 import { MobileMenu } from "../ui/MobileMenu";
 import { NAV_LINKS } from "../../constants/navigation.constants";
 import { MEDIA_PATHS } from "../../constants/assets.constants";
 import { ThemeContext } from "../../contexts/theme/Theme.context";
-import { iconsToogleColor } from "../../utility/iconsToogleColor";
-import type { LangType } from "../../types/lang.types";
 import { LANG } from "../../config/lang/lang.config";
-import { AnimatePresence, motion } from 'motion/react'
+import { useLanguage } from "../../contexts/language/LanguageContext";
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { headerTransY } from "../../config/animation/headerTransY.animation";
 import { langTags } from "../../config/animation/langTgas.animation";
 
@@ -17,10 +17,29 @@ export const CustomHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langSwitchActive, setlangSwitchActive] = useState(false);
 
-  const [currentLang, setCurrentLang] = useState<LangType>({ label: 'EN', value: 'english' })
+  const [isScrolling, setIsScrolling] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const reduceMotion = useReducedMotion();
 
-  const languages = LANG.filter((lang) => lang.label !== currentLang.label)
+  useEffect(() => {
+    let scrollEnd: number | undefined;
+    const onScroll = () => {
+      setHasScrolled(true);
+      setIsScrolling(true);
+      window.clearTimeout(scrollEnd);
+      scrollEnd = window.setTimeout(() => setIsScrolling(false), 50);
+    };
 
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(scrollEnd);
+    };
+  }, []);
+
+  const { language, setLanguage, messages } = useLanguage();
+  const navLinks = NAV_LINKS.map((link) => ({ href: link.href, label: messages.nav[link.key] }));
 
   const themeContext = use(ThemeContext)
   const { theme, setTheme } = themeContext
@@ -29,23 +48,28 @@ export const CustomHeader = () => {
     setTheme?.(theme === "dark" ? "light" : "dark");
   };
 
-  const handleLangClick = (lang: LangType) => {
-    setCurrentLang(lang)
-    setlangSwitchActive(false)
-  }
   return (
     <motion.div
-      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-xs `}
-      variants={headerTransY(0.8, 0.4)}
-      initial="hidden"
-      animate="visible"
+      className="fixed top-0 left-0 right-0 z-50 text-foreground backdrop-blur-xs lg:backdrop-blur-none lg:text-white lg:mix-blend-difference"
+      variants={{
+        ...headerTransY(0.8, 0.4),
+        scrollHidden: { y: "-100%", opacity: 0, transition: { duration: reduceMotion ? 0 : 0.5, ease: "easeInOut" } },
+        scrollVisible: { y: 0, translateY: 0, opacity: 1, transition: { duration: reduceMotion ? 0 : 0.5, ease: "easeInOut" } },
+      }}
+      initial={reduceMotion ? false : "hidden"}
+      animate={isScrolling && !focusWithin ? "scrollHidden" : hasScrolled ? "scrollVisible" : "visible"}
+      style={{ pointerEvents: isScrolling && !focusWithin ? "none" : "auto" }}
+      onFocusCapture={(event) => setFocusWithin(event.target.matches(":focus-visible"))}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false);
+      }}
       exit="exit"
 
     >
-      <div className="max-w-8xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <div className="max-w-8xl mx-auto md:max-w-none md:mx-0 md:w-full px-6 md:px-10 lg:px-[var(--desktop-gutter)] h-16 flex items-center justify-between">
         <a
           href="/"
-          className="flex items-center font-serif text-title leading-0.5 tracking-tight"
+          className="flex items-center font-serif text-title lg:text-white leading-0.5 tracking-tight"
         >
           {
             theme === 'dark' ? (
@@ -54,60 +78,66 @@ export const CustomHeader = () => {
               <img src={MEDIA_PATHS.LOGO_BG_WHITE} alt="Carlo Fidel logo" className="w-9.5 ml-2.5 aspect-square object-contain opacity-70" />
             )
           }
-          <h2 className={`hidden md:block text-3xl text-title ${theme === 'light' ? 'ml-3' : ''}`}>
+          <h2 className={`hidden md:block text-3xl text-title lg:text-white ${theme === 'light' ? 'ml-3' : ''}`}>
             Carlo Fidel
           </h2>
         </a>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-10">
-          {NAV_LINKS.map((link) => (
-            <a
+          {navLinks.map((link) => (
+            <Link
               key={link.href}
-              href={link.href}
-              className="text-sm text-muted leading-2.5 font-light uppercase transition-colors duration-200 hover:text-foreground"
+              to={link.href}
+              className="text-sm text-muted lg:text-white leading-2.5 font-light uppercase transition-opacity duration-200 hover:opacity-70"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* Mobile hamburger */}
-        <div className="flex items-center gap-4">
-          <div className="relative flex flex-col justify-start items-start backdrop-blur-2xl">
-            <MorphIcon
-              icon={langSwitchActive ? Map : Globe}
-              size={16} spring={"smooth"}
-              strokeWidth={theme === 'dark' ? 1 : 1.5}
-              color={iconsToogleColor(theme)}
-              onClick={() => setlangSwitchActive(!langSwitchActive)}
+        <div className={`flex items-center gap-4 ${theme === "light" ? "text-[#6f6b66]" : "text-white"} lg:text-white`}>
+          <div className="relative flex flex-col justify-start items-start backdrop-blur-2xl lg:backdrop-blur-none">
+            <button
+              type="button"
+              aria-label={messages.ui.language}
+              aria-expanded={langSwitchActive}
+              onClick={() => setlangSwitchActive((open) => !open)}
               className="cursor-pointer"
-            />
+            >
+              <MorphIcon
+                icon={langSwitchActive ? Map : Globe}
+                size={16} spring={"smooth"}
+                strokeWidth={theme === 'dark' ? 1 : 1.5}
+                color="currentColor"
+              />
+            </button>
             <div className="absolute top-5">
               <AnimatePresence>
-                {langSwitchActive && languages.map((lang, index) => (
-                  <motion.p
-                    key={lang.value}
+                {langSwitchActive && LANG.filter((code) => code !== language).map((code, index) => (
+                  <motion.button
+                    type="button"
+                    key={code}
                     variants={langTags(0.3, index * 0.05)}
                     initial="hidden"
                     animate="visible"
                     exit="exit"
-                    className="font-light cursor-pointer text-[12px] mt-1"
-                    onClick={() => handleLangClick(lang)}
+                    lang={code}
+                    className="block font-light cursor-pointer text-[12px] mt-1 whitespace-nowrap"
+                    onClick={() => { setLanguage(code); setlangSwitchActive(false); }}
                   >
-                    {lang.label}
-                  </motion.p>
+                    {code.toUpperCase()}
+                  </motion.button>
                 ))}
               </AnimatePresence>
             </div>
-
-
           </div>
           <MorphIcon
             icon={theme === 'dark' ? Sun : Moon}
             size={18} spring={"smooth"}
             strokeWidth={theme === 'dark' ? 1 : 1.5}
-            color={iconsToogleColor(theme)}
+            color="currentColor"
             onClick={toggleTheme}
             className="cursor-pointer"
 
@@ -115,12 +145,12 @@ export const CustomHeader = () => {
           <button
             className="md:hidden flex flex-col gap-1.5 p-1 cursor-pointer"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label={messages.ui.menu}
           >
             <MorphIcon
               icon={menuOpen ? X : Menu}
               size={25} spring={"bouncy"}
-              color={iconsToogleColor(theme)}
+              color="currentColor"
               strokeWidth={theme === 'dark' ? 1 : 1.5}
             />
           </button>
@@ -129,7 +159,7 @@ export const CustomHeader = () => {
       </div>
 
       {/* Mobile menu */}
-      <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} NAV_LINKS={NAV_LINKS} />
+      <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} NAV_LINKS={navLinks} />
     </motion.div>
   );
 };

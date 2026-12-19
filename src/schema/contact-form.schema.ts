@@ -5,25 +5,25 @@ export const contactFormSchema = z.object({
     name: z
         .string()
         .trim()
-        .min(2, "Name must be at least 2 characters.")
-        .max(100, "Name must be less than 100 characters."),
+        .min(2, "nameMin")
+        .max(100, "nameMax"),
 
     email: z
-        .email({ message: "Enter a valid email address." })
+        .email({ message: "emailInvalid" })
         .trim()
-        .max(254, "Email address is too long."),
+        .max(254, "emailMax"),
 
     category: z
         .string()
         .trim()
-        .min(1, "Select a category.")
-        .max(100, "Category must be less than 100 characters."),
+        .min(1, "categoryMin")
+        .max(100, "categoryMax"),
 
     message: z
         .string()
         .trim()
-        .min(10, "Message must be at least 10 characters.")
-        .max(5000, "Message must be less than 5000 characters."),
+        .min(10, "messageMin")
+        .max(5000, "messageMax"),
 });
 
 export type ContactFormData = z.infer<typeof contactFormSchema>;

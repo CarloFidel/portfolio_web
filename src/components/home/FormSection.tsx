@@ -1,36 +1,26 @@
-import { useSendForm } from "../../hooks/useSendForm"
-import { getAxiosError } from "../../service/getAxiosError"
-import { errorMessageMapperContactForm } from "../../utility/error.message.mapper"
-import { CustomForm } from "../common/CustomForm"
-import { Loader } from "../ui/Loader"
+import { useLanguage } from "../../contexts/language/LanguageContext";
+import { useSendForm } from "../../hooks/useSendForm";
+import { CustomForm } from "../common/CustomForm";
+import { Loader } from "../ui/Loader";
 
 export const FormSection = () => {
-    const { mutate, isPending, errorMessage, isError } = useSendForm()
+    const { messages } = useLanguage();
+    const { submit, reset, isPending, isSuccess, isError, errorMessage } = useSendForm();
 
-    const errorMessageFromServer = errorMessageMapperContactForm(getAxiosError(errorMessage))
-    
     return (
-        <section className="relative flex flex-col gap-4 px-6 md:px-10 w-full justify-center items-center mt-12" id="contact">
-            <h2 className='font-serif text-3xl md:text-7xl text-title text-center'>
-                LET'S MAKE SOME MUSIC
+        <section className="scroll-mt-20 flex flex-col gap-4 px-6 md:px-10 lg:px-[var(--desktop-gutter)] w-full justify-center items-center mt-12" id="contact">
+            <h2 className="font-serif text-3xl md:text-7xl lg:text-[length:var(--desktop-heading-size)] text-title text-center">
+                {messages.sections.contact.toUpperCase()}
             </h2>
-
-            <CustomForm className="w-full" mutate={mutate} />
-            {
-                isPending && (
-                    <div className='absolute top-0 left-0 w-full h-full bg-black/50 backdrop-blur-2xl flex justify-center items-center'>
-                        <Loader />
-                    </div>
-                )
-
-            }
-            {
-                isError && (
-                    <div className='absolute top-0 left-0 w-full h-full bg-black/50 backdrop-blur-md flex justify-center items-center'>
-                        <p className='text-white text-2xl font-light'>{errorMessageFromServer}</p>
-                    </div>
-                )
-            }
+            <CustomForm
+                className="w-full lg:max-w-3xl"
+                submit={submit}
+                onEdit={() => { if (isSuccess || isError) reset(); }}
+                isPending={isPending}
+            />
+            {isPending && <div role="status" aria-label={messages.form.sending}><Loader /></div>}
+            {isSuccess && <p role="status" className="text-foreground">{messages.form.success}</p>}
+            {isError && <p role="alert" className="text-red-500">{errorMessage}</p>}
         </section>
-    )
-}
+    );
+};

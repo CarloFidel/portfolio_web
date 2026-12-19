@@ -1,9 +1,9 @@
 import { PATHS } from "./paths.constatnts";
 
 export const NAV_LINKS = [
-  { label: "About", href: PATHS.ABOUT },
-  { label: "Work", href: PATHS.WORK },
-  { label: "Dossier", href: PATHS.DOSSIER },
-  { label: "Contact", href: PATHS.CONTACT },
-  { label: "Songs", href: PATHS.SONGS },
-];
+  { key: "about", href: PATHS.ABOUT },
+  { key: "work", href: PATHS.WORKS_PAGE },
+  { key: "dossier", href: PATHS.DOSSIER },
+  { key: "contact", href: PATHS.CONTACT },
+  { key: "songs", href: PATHS.SONGS },
+] as const;

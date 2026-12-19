@@ -12,19 +12,17 @@ const Home = () => {
       <HeroSection />
       {/* <StatsSection /> */}
       <VideoSection
-        headerTitle="Scoring"
-        videoUrl={MEDIA_PATHS.VIDEO_LANDING}
-        footerText="Trail of Light — Berlin International Film Scoring Competition 2024."
-        workTitle='Hvíla'
+        section="orchestral"
+        videoUrl={MEDIA_PATHS.VIDEO_BRATISLAVA}
+        workTitle="Stille"
       />
       <SelectedWorksSection />
       <AboutSection />
       {/* <MiscellaneousSection /> */}
       <VideoSection
-        headerTitle="ORCHESTRAL"
-        videoUrl={MEDIA_PATHS.VIDEO_BRATISLAVA}
-        footerText="Bratislava Symphonic Orchestra."
-        workTitle="Stille"
+        section="scoring"
+        videoUrl={MEDIA_PATHS.VIDEO_LANDING}
+        workTitle='Hvíla'
       />
       <FormSection />
     </>
