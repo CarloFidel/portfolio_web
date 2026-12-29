@@ -17,6 +17,8 @@
     "back": "Volver a proyectos seleccionados",
     "backShort": "Volver",
     "notFound": "Proyecto no encontrado",
+    "pageNotFound": "Página no encontrada",
+    "backHome": "Volver al inicio",
     "description": "Descripción",
     "director": "Dirección",
     "directedBy": "Dirigido por",

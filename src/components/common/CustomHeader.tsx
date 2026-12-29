@@ -39,7 +39,11 @@ export const CustomHeader = () => {
   }, []);
 
   const { language, setLanguage, messages } = useLanguage();
-  const navLinks = NAV_LINKS.map((link) => ({ href: link.href, label: messages.nav[link.key] }));
+  const navLinks = NAV_LINKS.map((link) => ({
+    href: link.href,
+    label: messages.nav[link.key],
+    download: "download" in link ? link.download : undefined,
+  }));
 
   const themeContext = use(ThemeContext)
   const { theme, setTheme } = themeContext
@@ -85,15 +89,19 @@ export const CustomHeader = () => {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-10">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              className="text-sm text-muted lg:text-white leading-2.5 font-light uppercase transition-opacity duration-200 hover:opacity-70"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const className = "text-sm text-muted lg:text-white leading-2.5 font-light uppercase transition-opacity duration-200 hover:opacity-70";
+            // Los archivos se descargan con un <a> normal: el router no debe interceptarlos
+            return link.download ? (
+              <a key={link.href} href={link.href} download={link.download} className={className}>
+                {link.label}
+              </a>
+            ) : (
+              <Link key={link.href} to={link.href} className={className}>
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Mobile hamburger */}

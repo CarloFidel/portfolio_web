@@ -4,6 +4,7 @@ import Home from "../pages/Home";
 import Works from "../pages/Works";
 import { PATHS } from "../constants/paths.constatnts";
 import { WorkDetail } from "../pages/WorkDetail";
+import NotFound from "../pages/NotFound";
 
 export const router = createBrowserRouter([
   {
@@ -22,6 +23,10 @@ export const router = createBrowserRouter([
       {
         path: `${PATHS.WORKS_PAGE}/:projectId`,
         element: <WorkDetail />,
+      },
+      {
+        path: "*",
+        element: <NotFound />,
       },
     ],
   },

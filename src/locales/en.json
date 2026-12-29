@@ -17,6 +17,8 @@
     "back": "Back to selected works",
     "backShort": "Back",
     "notFound": "Project not found",
+    "pageNotFound": "Page not found",
+    "backHome": "Back to home",
     "description": "Description",
     "director": "Director",
     "directedBy": "Directed by",

@@ -8,7 +8,7 @@ import {
 interface MobilMenuProps {
     menuOpen: boolean;
     setMenuOpen: (open: boolean) => void;
-    NAV_LINKS: { href: string; label: string }[];
+    NAV_LINKS: { href: string; label: string; download?: string }[];
 }
 
 
@@ -29,11 +29,13 @@ export const MobileMenu = ({ menuOpen, setMenuOpen, NAV_LINKS }: MobilMenuProps)
                         <motion.a
                             key={link.href}
                             href={link.href}
+                            download={link.download}
                             className="block px-6 py-4 text-sm text-title bg-background/50 text-center font-light uppercase border-b border-border leading-2.5"
                             onClick={(event) => {
                                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                                event.preventDefault();
                                 setMenuOpen(false);
+                                if (link.download) return;
+                                event.preventDefault();
                                 navigate(link.href);
                             }}
                             variants={MOBILE_MENU_ITEM_VARIANTS}              >

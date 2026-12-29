@@ -17,6 +17,8 @@
     "back": "Torna als projectes seleccionats",
     "backShort": "Torna",
     "notFound": "Projecte no trobat",
+    "pageNotFound": "Pàgina no trobada",
+    "backHome": "Tornar a l'inici",
     "description": "Descripció",
     "director": "Direcció",
     "directedBy": "Dirigit per",
