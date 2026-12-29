@@ -7,6 +7,8 @@ import miscImageDark from '../assets/misc_img_dark.jpg'
 import miscImageLight from '../assets/misc_img_light.png'
 import videoLanding from '../assets/vídeos/berlin_contest.mp4'
 import videoBratislava from '../assets/vídeos/bratislava_orchestra.mp4'
+import posterLanding from '../assets/posters/berlin_contest.jpg'
+import posterBratislava from '../assets/posters/bratislava_orchestra.jpg'
 
 
 
@@ -29,4 +31,7 @@ export const MEDIA_PATHS = {
     VIDEO_LANDING: videoLanding,
     VIDEO_SONGWRIGTER: 'https://youtu.be/XfPB_NJWqqk',
     VIDEO_BRATISLAVA: videoBratislava,
+
+    POSTER_LANDING: posterLanding,
+    POSTER_BRATISLAVA: posterBratislava,
 }

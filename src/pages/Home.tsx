@@ -14,6 +14,7 @@ const Home = () => {
       <VideoSection
         section="orchestral"
         videoUrl={MEDIA_PATHS.VIDEO_BRATISLAVA}
+        posterUrl={MEDIA_PATHS.POSTER_BRATISLAVA}
         workTitle="Stille"
       />
       <SelectedWorksSection />
@@ -22,6 +23,7 @@ const Home = () => {
       <VideoSection
         section="scoring"
         videoUrl={MEDIA_PATHS.VIDEO_LANDING}
+        posterUrl={MEDIA_PATHS.POSTER_LANDING}
         workTitle='Hvíla'
       />
       <FormSection />

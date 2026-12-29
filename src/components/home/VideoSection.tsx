@@ -6,12 +6,13 @@ interface Props {
 
     section: "scoring" | "orchestral"
     videoUrl: string
+    posterUrl: string
     workTitle: PosterTitle
 }
 
 
 
-export const VideoSection = ({ section, videoUrl, workTitle }: Props) => {
+export const VideoSection = ({ section, videoUrl, posterUrl, workTitle }: Props) => {
 
     const { messages } = useLanguage()
     const poster = POSTERS.find((poster) => poster.title === workTitle)
@@ -29,7 +30,7 @@ export const VideoSection = ({ section, videoUrl, workTitle }: Props) => {
                 </p>
             )}
             <figure className="relative w-full mt-2 flex flex-col justify-center">
-                <VideoPlayer videoUrl={videoUrl} />
+                <VideoPlayer videoUrl={videoUrl} posterUrl={posterUrl} />
                 <figcaption className="mt-3 text-sm text-muted w-full text-center">
                     {section === "scoring" && messages.video.scoring.caption}
                     <span className="block text-center text-muted text-[11px] mt-2"> {messages.video.credit}</span>

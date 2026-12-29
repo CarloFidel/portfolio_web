@@ -3,9 +3,10 @@ import ReactPlayer from 'react-player'
 
 interface Props {
     videoUrl: string
+    posterUrl: string
 }
 
-export const VideoPlayer = ({ videoUrl }: Props) => {
+export const VideoPlayer = ({ videoUrl, posterUrl }: Props) => {
 
     const [isScrolling, setIsScrolling] = useState<boolean>(false)
 
@@ -20,6 +21,9 @@ export const VideoPlayer = ({ videoUrl }: Props) => {
 
         <ReactPlayer
             src={videoUrl}
+            // react-player no reenvía `poster` al <video>, así que se asigna por ref
+            ref={(video: HTMLVideoElement | null) => video?.setAttribute('poster', posterUrl)}
+            playsInline
             controls
             width="100%"
             height="auto"
