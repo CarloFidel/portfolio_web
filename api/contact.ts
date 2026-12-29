@@ -1,6 +1,6 @@
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { contactFormSchema } from "../src/schema/contact-form.schema";
+import { contactFormSchema } from "../src/schema/contact-form.schema.js";
 
 export default async function handler(
     req: VercelRequest,
