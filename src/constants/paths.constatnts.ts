@@ -4,7 +4,7 @@ export const PATHS = {
     WORKS_PAGE: "/works",
     ABOUT: "/#about",
     CONTACT: "/#contact",
-    DOSSIER: '/dossier',
+    DOSSIER: '/dossier.pdf',
     SONGS: '/songs'
 }
 

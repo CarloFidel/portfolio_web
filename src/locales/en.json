@@ -17,6 +17,11 @@
     "back": "Back to selected works",
     "backShort": "Back",
     "notFound": "Project not found",
+    "pageNotFound": "Page not found",
+    "backHome": "Back to home",
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek in",
     "description": "Description",
     "director": "Director",
     "directedBy": "Directed by",
@@ -36,7 +41,11 @@
     "about": "Composing for the spaces between words",
     "contact": "Let’s make some music",
     "gallery": "All projects",
-    "viewAll": "View all projects"
+    "viewAll": "View all projects",
+    "moreProjects": "More projects",
+    "selectedSubtitle": "A selection of recent scores.",
+    "aboutSubtitle": "Composer and singer-songwriter.",
+    "contactSubtitle": "Tell me about your project."
   },
   "about": {
     "p1": "I am Erik Lindström, a film composer based in Stockholm. My work spans orchestral, chamber, and electronic textures — built to serve narrative with restraint. I believe the most powerful score is often the one the audience never consciously notices.",
@@ -45,6 +54,7 @@
   },
   "video": {
     "scoring": {
+      "subtitle": "Music for moving pictures.",
       "title": "Scoring",
       "caption": "Trail of Light — Berlin International Film Scoring Competition 2024."
     },

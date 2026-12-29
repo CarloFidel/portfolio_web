@@ -24,11 +24,9 @@ export const VideoSection = ({ section, videoUrl, posterUrl, workTitle }: Props)
             <h2 className='font-serif text-3xl md:text-7xl lg:text-[length:var(--desktop-heading-size)] text-title'>
                 {messages.video[section].title.toUpperCase()}
             </h2>
-            {section === "orchestral" && (
-                <p className="mt-1 text-xs text-muted md:text-sm">
-                    {messages.video.orchestral.subtitle}
-                </p>
-            )}
+            <p className="mt-1 text-xs text-muted md:text-sm">
+                {messages.video[section].subtitle}
+            </p>
             <figure className="relative w-full mt-2 flex flex-col justify-center">
                 <VideoPlayer videoUrl={videoUrl} posterUrl={posterUrl} />
                 <figcaption className="mt-3 text-sm text-muted w-full text-center">

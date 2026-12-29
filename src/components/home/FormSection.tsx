@@ -9,9 +9,12 @@ export const FormSection = () => {
 
     return (
         <section className="scroll-mt-20 flex flex-col gap-4 px-6 md:px-10 lg:px-[var(--desktop-gutter)] w-full justify-center items-center mt-12" id="contact">
-            <h2 className="font-serif text-3xl md:text-7xl lg:text-[length:var(--desktop-heading-size)] text-title text-center">
-                {messages.sections.contact.toUpperCase()}
-            </h2>
+            <div className="text-center">
+                <h2 className="font-serif text-3xl md:text-7xl lg:text-[length:var(--desktop-heading-size)] text-title">
+                    {messages.sections.contact.toUpperCase()}
+                </h2>
+                <p className="mt-1 text-xs text-muted md:text-sm">{messages.sections.contactSubtitle}</p>
+            </div>
             <CustomForm
                 className="w-full lg:max-w-3xl"
                 submit={submit}

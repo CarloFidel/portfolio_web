@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft } from "lucide-react";
+import { MorphIcon } from "morphicons/react";
+import { ArrowLeft } from "lucide";
 import { CustomCard } from "../components/common/CustomCard";
 import { POSTERS } from "../constants/data.constants";
 import { PATHS } from "../constants/paths.constatnts";
@@ -16,7 +17,7 @@ const Works = () => {
         to={PATHS.WORK}
         className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
       >
-        <ArrowLeft size={16} aria-hidden="true" /> {messages.ui.back}
+        <MorphIcon icon={ArrowLeft} strokeWidth={1} size={16} aria-hidden="true" /> {messages.ui.back}
       </Link>
       <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-5">
         <h1 id="gallery-title" className="font-serif text-3xl text-title md:text-5xl lg:text-[length:var(--desktop-heading-size)]">

@@ -1,11 +1,15 @@
 import { WorkDetailDesktop } from "../components/works/WorkDetailDesktop";
 import { useLanguage } from "../contexts/language/LanguageContext";
-import { ArrowLeft } from "lucide-react";
+import { MorphIcon } from "morphicons/react";
+import { ArrowLeft } from "lucide";
 import { Link, useNavigate, useParams } from "react-router";
 import { POSTERS } from "../constants/data.constants";
 import { CustomCard } from "../components/common/CustomCard";
 import { motion } from 'motion/react'
 import { fadeEfectHero } from "../config/animation/fade.animation.hero";
+import { AudioPlayer } from "../components/ui/AudioPlayer";
+import { RelatedProjects } from "../components/works/RelatedProjects";
+import { Fragment, useEffect } from "react";
 
 
 export const WorkDetail = () => {
@@ -15,11 +19,16 @@ export const WorkDetail = () => {
 
   const navigate = useNavigate()
 
+  // Al pasar de un proyecto a otro, la ficha se abre desde arriba
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [projectId]);
+
   if (!project) {
     return (
       <section className="mx-auto min-h-[70vh] max-w-7xl md:max-w-none md:mx-0 md:w-full px-6 pb-24 pt-32 md:px-10 lg:px-[var(--desktop-gutter)]">
         <Link to="/#work" className="inline-flex items-center gap-2 text-sm uppercase text-muted transition-colors hover:text-foreground">
-          <ArrowLeft size={16} /> {messages.ui.back}
+          <MorphIcon icon={ArrowLeft} strokeWidth={1} size={16} /> {messages.ui.back}
         </Link>
         <h1 className="mt-16 font-serif text-5xl text-title">{messages.ui.notFound}</h1>
       </section>
@@ -27,9 +36,10 @@ export const WorkDetail = () => {
   }
 
   return (
-    <>
+    // La key reinicia la ficha al cambiar de proyecto: reproductor, animaciones y carrusel
+    <Fragment key={project.id}>
     <WorkDetailDesktop project={project} />
-    <section className="flex flex-col justify-center items-center w-full lg:hidden "
+    <section className="project-detail flex flex-col justify-center items-center w-full lg:hidden "
 
     >
       <article className="relative bg-cover w-full h-136 mask-t-from-500" style={{ backgroundImage: `url(${project.img})`, backgroundRepeat: 'none' }}>
@@ -41,7 +51,7 @@ export const WorkDetail = () => {
           exit="exit"
         >
           <div className="absolute z-50 top-20 left-10 flex flex-row items-center gap-2" onClick={() => navigate(-1)}>
-            <ArrowLeft size={14} color="#6b6b6b" />
+            <MorphIcon icon={ArrowLeft} strokeWidth={1} size={14} color="#6b6b6b" />
             <p
               className="text-sm text-muted leading-2.5 font-light uppercase transition-colors duration-200 hover:text-foreground">
               {messages.ui.backShort}
@@ -87,10 +97,18 @@ export const WorkDetail = () => {
           <p className="mt-6 max-w-4xl text-lg leading-relaxed text-foreground">
             {messages.projects[project.id]?.detail ?? project.largeDescription}
           </p>
+          {project.tracks?.map((track) => (
+            <div key={track.src} className="mt-8 max-w-4xl">
+              <AudioPlayer src={track.src} title={track.title} />
+            </div>
+          ))}
         </div>
       </article>
     </section>
-    </>
+    <div className="project-detail">
+      <RelatedProjects currentId={project.id} />
+    </div>
+    </Fragment>
   );
 
 }

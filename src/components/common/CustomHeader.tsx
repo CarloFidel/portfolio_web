@@ -39,7 +39,11 @@ export const CustomHeader = () => {
   }, []);
 
   const { language, setLanguage, messages } = useLanguage();
-  const navLinks = NAV_LINKS.map((link) => ({ href: link.href, label: messages.nav[link.key] }));
+  const navLinks = NAV_LINKS.map((link) => ({
+    href: link.href,
+    label: messages.nav[link.key],
+    download: "download" in link ? link.download : undefined,
+  }));
 
   const themeContext = use(ThemeContext)
   const { theme, setTheme } = themeContext
@@ -50,7 +54,7 @@ export const CustomHeader = () => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 z-50 text-foreground backdrop-blur-xs lg:backdrop-blur-none lg:text-white lg:mix-blend-difference"
+      className="fixed top-0 left-0 right-0 z-50 text-foreground backdrop-blur-md"
       variants={{
         ...headerTransY(0.8, 0.4),
         scrollHidden: { y: "-100%", opacity: 0, transition: { duration: reduceMotion ? 0 : 0.5, ease: "easeInOut" } },
@@ -69,35 +73,45 @@ export const CustomHeader = () => {
       <div className="max-w-8xl mx-auto md:max-w-none md:mx-0 md:w-full px-6 md:px-10 lg:px-[var(--desktop-gutter)] h-16 flex items-center justify-between">
         <a
           href="/"
-          className="flex items-center font-serif text-title lg:text-white leading-0.5 tracking-tight"
+          className="flex items-center font-serif text-title leading-0.5 tracking-tight"
         >
           {
             theme === 'dark' ? (
               <img src={MEDIA_PATHS.LOGO_BG_BLACK} alt="Carlo Fidel logo" className="w-15 aspect-square object-contain" />
             ) : (
-              <img src={MEDIA_PATHS.LOGO_BG_WHITE} alt="Carlo Fidel logo" className="w-9.5 ml-2.5 aspect-square object-contain opacity-70" />
+              // El logo se usa como máscara para pintarlo del mismo color que el nombre
+              <span
+                role="img"
+                aria-label="Carlo Fidel logo"
+                className="w-9.5 ml-2.5 aspect-square bg-title mask-contain mask-center mask-no-repeat"
+                style={{ maskImage: `url(${MEDIA_PATHS.LOGO_BG_WHITE})` }}
+              />
             )
           }
-          <h2 className={`hidden md:block text-3xl text-title lg:text-white ${theme === 'light' ? 'ml-3' : ''}`}>
+          <h2 className={`hidden md:block text-3xl text-title ${theme === 'light' ? 'ml-3' : ''}`}>
             Carlo Fidel
           </h2>
         </a>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-10">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              className="text-sm text-muted lg:text-white leading-2.5 font-light uppercase transition-opacity duration-200 hover:opacity-70"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const className = "text-sm text-title leading-2.5 font-light uppercase transition-opacity duration-200 hover:opacity-70";
+            // Los archivos se descargan con un <a> normal: el router no debe interceptarlos
+            return link.download ? (
+              <a key={link.href} href={link.href} download={link.download} className={className}>
+                {link.label}
+              </a>
+            ) : (
+              <Link key={link.href} to={link.href} className={className}>
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Mobile hamburger */}
-        <div className={`flex items-center gap-4 ${theme === "light" ? "text-[#6f6b66]" : "text-white"} lg:text-white`}>
+        <div className="flex items-center gap-4 text-title">
           <div className="relative flex flex-col justify-start items-start backdrop-blur-2xl lg:backdrop-blur-none">
             <button
               type="button"
@@ -109,7 +123,7 @@ export const CustomHeader = () => {
               <MorphIcon
                 icon={langSwitchActive ? Map : Globe}
                 size={16} spring={"smooth"}
-                strokeWidth={theme === 'dark' ? 1 : 1.5}
+                strokeWidth={1}
                 color="currentColor"
               />
             </button>
@@ -136,7 +150,7 @@ export const CustomHeader = () => {
           <MorphIcon
             icon={theme === 'dark' ? Sun : Moon}
             size={18} spring={"smooth"}
-            strokeWidth={theme === 'dark' ? 1 : 1.5}
+            strokeWidth={1}
             color="currentColor"
             onClick={toggleTheme}
             className="cursor-pointer"
@@ -151,7 +165,7 @@ export const CustomHeader = () => {
               icon={menuOpen ? X : Menu}
               size={25} spring={"bouncy"}
               color="currentColor"
-              strokeWidth={theme === 'dark' ? 1 : 1.5}
+              strokeWidth={1}
             />
           </button>
 
