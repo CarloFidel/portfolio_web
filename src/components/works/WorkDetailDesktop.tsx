@@ -21,12 +21,12 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
     const copy = messages.projects[project.id];
 
     return (
-        <section className="relative hidden min-h-[85vh] overflow-hidden px-[var(--desktop-gutter)] pb-24 pt-32 lg:block" aria-labelledby="desktop-project-title">
+        <section className="relative hidden min-h-[85vh] overflow-hidden px-(--desktop-gutter) pb-24 pt-32 lg:block" aria-labelledby="desktop-project-title">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                 <img
                     src={project.img}
                     alt=""
-                    className="absolute -right-[8%] -top-[12%] h-[80%] w-3/4 object-cover opacity-[0.85] blur-[16px]"
+                    className="absolute right-[-8%]] top-[12%] h-[80%] w-3/4 object-cover opacity-[0.85] blur-lg"
                     style={{
                         maskImage: "linear-gradient(to right, transparent 0%, black 30%), linear-gradient(to bottom, black 60%, transparent 100%)",
                         maskComposite: "intersect",
@@ -47,7 +47,7 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
 
                 <div className="mt-12 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-[clamp(48px,7vw,144px)]">
                     <motion.figure
-                        className="w-full max-w-[440px]"
+                        className="w-full max-w-110"
                         initial={reduceMotion ? false : { opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeOut" }}
@@ -55,7 +55,7 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
                         <img
                             src={project.img}
                             alt={copy?.alt ?? project.title}
-                            className="aspect-[2/3] w-full rounded-lg object-cover shadow-2xl shadow-black/30"
+                            className="aspect-2/3 w-full rounded-lg object-cover shadow-2xl shadow-black/30"
                         />
                     </motion.figure>
 
