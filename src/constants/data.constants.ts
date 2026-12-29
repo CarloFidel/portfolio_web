@@ -1,4 +1,6 @@
 import type { Poster } from "../types/poster.interface";
+import berlinContest2024 from "../assets/project_images/berlin_contest_2024.webp";
+import { MEDIA_PATHS } from "./assets.constants";
 
 // Grabaciones libres de Wikimedia Commons, provisionales hasta tener la música real
 const SAMPLE_TRACKS = [
@@ -6,19 +8,22 @@ const SAMPLE_TRACKS = [
   { title: "Chopin — Nocturne in C minor, B. 108", src: "/audio/nocturne-c-minor.mp3" },
 ];
 
-const POSTER_ENTRIES = [
+//
+
+const PROJECT = [
   {
-    id: "hvila",
+    id: "berlin_2024",
     featured: true,
-    title: "Hvíla",
+    title: "Trail of light",
     year: "2024",
-    director: "TBA",
-    categories: "Original Score",
-    img: "https://images.unsplash.com/photo-1667857431728-00884201d629?w=600&h=900&fit=crop&auto=format",
-    alt: "Dramatic road lined with dark trees",
-    description: "A quiet road unfolds beneath a canopy of dark, watchful trees.",
-    largeDescription: "Hvíla follows a quiet road beneath a canopy of dark, watchful trees. The music builds a restrained sense of anticipation, balancing the openness of the journey with the hidden weight of what lies beyond the frame.",
-    tracks: [SAMPLE_TRACKS[0]],
+    director: "Peter Strickland",
+    categories: "Rescore for the contest",
+    img: berlinContest2024,
+    alt: "berlin international film festival 2024 poster",
+    description: "An epic and adventurous score for the short film 'Trail of Light'",
+    largeDescription: "An epic and adventurous score for the short film 'Trail of Light'. The score is a mix of classical and modern elements, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and modern elements, with a focus on creating a sense of adventure and mystery.",
+    videoUrl: MEDIA_PATHS.VIDEO_LANDING,
+    videoPosterUrl: MEDIA_PATHS.POSTER_LANDING
   },
   {
     id: "skuggi",
@@ -109,8 +114,8 @@ const POSTER_ENTRIES = [
   },
 ] as const satisfies readonly Poster[];
 
-export type PosterTitle = (typeof POSTER_ENTRIES)[number]["title"];
+export type PosterTitle = (typeof PROJECT)[number]["title"];
 
-export const POSTERS: Poster[] = POSTER_ENTRIES.map((poster) => ({ ...poster }));
+export const POSTERS: Poster[] = PROJECT.map((poster) => ({ ...poster }));
 
 export const SELECTED_WORKS: Poster[] = POSTERS.filter((poster) => poster.featured);

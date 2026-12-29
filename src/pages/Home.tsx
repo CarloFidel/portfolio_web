@@ -24,7 +24,7 @@ const Home = () => {
         section="scoring"
         videoUrl={MEDIA_PATHS.VIDEO_LANDING}
         posterUrl={MEDIA_PATHS.POSTER_LANDING}
-        workTitle='Hvíla'
+        workTitle="Trail of light"
       />
       <FormSection />
     </>

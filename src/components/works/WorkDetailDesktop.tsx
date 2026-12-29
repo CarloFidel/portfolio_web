@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { PATHS } from "../../constants/paths.constatnts";
 import { useLanguage } from "../../contexts/language/LanguageContext";
 import type { Poster } from "../../types/poster.interface";
+import { VideoPlayer } from "../ui/VideoPlayer";
 import { AudioPlayer } from "../ui/AudioPlayer";
 
 const categoryKeys = {
@@ -93,6 +94,11 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
                             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground">
                                 {copy?.detail ?? project.largeDescription}
                             </p>
+                            {project.videoUrl && (
+                                <div className="mt-8 max-w-[420px]">
+                                    <VideoPlayer videoUrl={project.videoUrl} posterUrl={project.videoPosterUrl ?? project.img} autoPlay={false} />
+                                </div>
+                            )}
                             {project.tracks?.map((track) => (
                                 <div key={track.src} className="mt-8 max-w-2xl">
                                     <AudioPlayer src={track.src} title={track.title} />

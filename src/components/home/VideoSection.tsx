@@ -20,8 +20,8 @@ export const VideoSection = ({ section, videoUrl, posterUrl, workTitle }: Props)
     const title = poster?.title
 
     return (
-        <section className="w-full px-4 md:px-0 lg:px-[var(--desktop-gutter)] mt-8">
-            <h2 className='font-serif text-3xl md:text-7xl lg:text-[length:var(--desktop-heading-size)] text-title'>
+        <section className="w-full px-4 md:px-0 lg:px-(--desktop-gutter) mt-8">
+            <h2 className='font-serif text-3xl md:text-7xl lg:text-(length:--desktop-heading-size) text-title'>
                 {messages.video[section].title.toUpperCase()}
             </h2>
             <p className="mt-1 text-xs text-muted md:text-sm">

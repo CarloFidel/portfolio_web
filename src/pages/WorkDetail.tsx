@@ -7,6 +7,7 @@ import { POSTERS } from "../constants/data.constants";
 import { CustomCard } from "../components/common/CustomCard";
 import { motion } from 'motion/react'
 import { fadeEfectHero } from "../config/animation/fade.animation.hero";
+import { VideoPlayer } from "../components/ui/VideoPlayer";
 import { AudioPlayer } from "../components/ui/AudioPlayer";
 import { RelatedProjects } from "../components/works/RelatedProjects";
 import { Fragment, useEffect } from "react";
@@ -97,6 +98,11 @@ export const WorkDetail = () => {
           <p className="mt-6 max-w-4xl text-lg leading-relaxed text-foreground">
             {messages.projects[project.id]?.detail ?? project.largeDescription}
           </p>
+          {project.videoUrl && (
+              <div className="mt-8 max-w-[420px]">
+                  <VideoPlayer videoUrl={project.videoUrl} posterUrl={project.videoPosterUrl ?? project.img} autoPlay={false} />
+              </div>
+          )}
           {project.tracks?.map((track) => (
             <div key={track.src} className="mt-8 max-w-4xl">
               <AudioPlayer src={track.src} title={track.title} />

@@ -4,18 +4,22 @@ import ReactPlayer from 'react-player'
 interface Props {
     videoUrl: string
     posterUrl: string
+    /** En la portada arranca solo, en silencio y en bucle; en la ficha lo controla el usuario */
+    autoPlay?: boolean
 }
 
-export const VideoPlayer = ({ videoUrl, posterUrl }: Props) => {
+export const VideoPlayer = ({ videoUrl, posterUrl, autoPlay = true }: Props) => {
 
     const [isScrolling, setIsScrolling] = useState<boolean>(false)
 
     useEffect(() => {
+        if (!autoPlay) return
+
         window.addEventListener('scroll', () => {
             setIsScrolling(true)
         })
 
-    }, [])
+    }, [autoPlay])
 
     return (
 
@@ -28,9 +32,11 @@ export const VideoPlayer = ({ videoUrl, posterUrl }: Props) => {
             width="100%"
             height="auto"
             className='rounded-2xl'
-            loop
-            muted
-            playing={isScrolling}
+            preload="metadata"
+            loop={autoPlay}
+            muted={autoPlay}
+            playing={autoPlay ? isScrolling : undefined}
+            onPlay={autoPlay ? undefined : () => document.querySelectorAll("audio").forEach((audio) => audio.pause())}
 
         />)
 }

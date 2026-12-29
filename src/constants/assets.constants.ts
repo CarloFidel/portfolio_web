@@ -5,8 +5,8 @@ import logoBgBlack from '../assets/logo-fondo-negro.png'
 import logoBgWhite from '../assets/logo_bg_white.png'
 import miscImageDark from '../assets/misc_img_dark.jpg'
 import miscImageLight from '../assets/misc_img_light.png'
-import videoLanding from '../assets/vídeos/berlin_contest.mp4'
-import videoBratislava from '../assets/vídeos/bratislava_orchestra.mp4'
+import videoLanding from '../assets/video/berlin_contest.mp4'
+import videoBratislava from '../assets/video/bratislava_orchestra.mp4'
 import posterLanding from '../assets/posters/berlin_contest.jpg'
 import posterBratislava from '../assets/posters/bratislava_orchestra.jpg'
 
@@ -34,4 +34,5 @@ export const MEDIA_PATHS = {
 
     POSTER_LANDING: posterLanding,
     POSTER_BRATISLAVA: posterBratislava,
+    
 }

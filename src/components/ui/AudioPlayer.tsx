@@ -71,7 +71,7 @@ export const AudioPlayer = ({ src, title }: Props) => {
             return;
         }
         // Solo suena una pista a la vez
-        document.querySelectorAll("audio").forEach((other) => other.pause());
+        document.querySelectorAll<HTMLMediaElement>("audio, video").forEach((other) => other.pause());
         audio.play().catch((error) => console.error(error));
     };
 
