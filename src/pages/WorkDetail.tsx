@@ -6,6 +6,9 @@ import { POSTERS } from "../constants/data.constants";
 import { CustomCard } from "../components/common/CustomCard";
 import { motion } from 'motion/react'
 import { fadeEfectHero } from "../config/animation/fade.animation.hero";
+import { AudioPlayer } from "../components/ui/AudioPlayer";
+import { RelatedProjects } from "../components/works/RelatedProjects";
+import { Fragment, useEffect } from "react";
 
 
 export const WorkDetail = () => {
@@ -14,6 +17,11 @@ export const WorkDetail = () => {
   const project = POSTERS.find((poster) => poster.id === projectId);
 
   const navigate = useNavigate()
+
+  // Al pasar de un proyecto a otro, la ficha se abre desde arriba
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [projectId]);
 
   if (!project) {
     return (
@@ -27,9 +35,10 @@ export const WorkDetail = () => {
   }
 
   return (
-    <>
+    // La key reinicia la ficha al cambiar de proyecto: reproductor, animaciones y carrusel
+    <Fragment key={project.id}>
     <WorkDetailDesktop project={project} />
-    <section className="flex flex-col justify-center items-center w-full lg:hidden "
+    <section className="project-detail flex flex-col justify-center items-center w-full lg:hidden "
 
     >
       <article className="relative bg-cover w-full h-136 mask-t-from-500" style={{ backgroundImage: `url(${project.img})`, backgroundRepeat: 'none' }}>
@@ -87,10 +96,18 @@ export const WorkDetail = () => {
           <p className="mt-6 max-w-4xl text-lg leading-relaxed text-foreground">
             {messages.projects[project.id]?.detail ?? project.largeDescription}
           </p>
+          {project.tracks?.map((track) => (
+            <div key={track.src} className="mt-8 max-w-4xl">
+              <AudioPlayer src={track.src} title={track.title} />
+            </div>
+          ))}
         </div>
       </article>
     </section>
-    </>
+    <div className="project-detail">
+      <RelatedProjects currentId={project.id} />
+    </div>
+    </Fragment>
   );
 
 }

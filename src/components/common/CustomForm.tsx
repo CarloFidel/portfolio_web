@@ -7,6 +7,9 @@ import type { ContactFormData } from "../../schema/contact-form.schema";
 import { contactFormSchema } from "../../schema/contact-form.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+const fieldClass =
+    "w-full rounded-xl border border-muted/40 bg-foreground/5 px-4 py-3 text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-muted hover:border-muted focus:border-title focus:ring-1 focus:ring-title aria-invalid:border-red-500";
+
 interface Props {
     className?: string;
     submit: (data: ContactFormData) => Promise<unknown>;
@@ -54,7 +57,7 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
             <fieldset disabled={isPending} className="min-w-0">
                 <div className="grid gap-6 md:grid-cols-2">
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="name" className="text-small text-muted uppercase tracking-widest">
+                        <label htmlFor="name" className="text-xs text-muted uppercase tracking-widest">
                             {messages.form.name}
                         </label>
                         <input
@@ -64,7 +67,7 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
                             {...register("name")}
                             aria-invalid={!!errors.name}
                             aria-describedby={errors.name ? "name-error" : undefined}
-                            className="border-b border-border bg-transparent px-0 py-3 text-foreground outline-none transition-colors placeholder:text-gray-500 "
+                            className={fieldClass}
                             placeholder={messages.form.namePlaceholder}
                         />
                         {errors.name && (
@@ -75,7 +78,7 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="email" className="text-small text-muted uppercase tracking-widest">
+                        <label htmlFor="email" className="text-xs text-muted uppercase tracking-widest">
                             {messages.form.email}
                         </label>
                         <input
@@ -85,7 +88,7 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
                             {...register("email")}
                             aria-invalid={!!errors.email}
                             aria-describedby={errors.email ? "email-error" : undefined}
-                            className="border-b border-border bg-transparent px-0 py-3 text-foreground outline-none transition-colors placeholder:text-gray-500 "
+                            className={fieldClass}
                             placeholder={messages.form.emailPlaceholder}
                         />
                         {errors.email && (
@@ -97,7 +100,7 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
                 </div>
 
                 <div className="mt-6 flex flex-col gap-2">
-                    <label htmlFor="category" className="text-small text-muted uppercase tracking-widest">
+                    <label htmlFor="category" className="text-xs text-muted uppercase tracking-widest">
                         {messages.form.category}
                     </label>
                     <select
@@ -106,7 +109,7 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
                         {...register("category")}
                         aria-invalid={!!errors.category}
                         aria-describedby={errors.category ? "category-error" : undefined}
-                        className="border-b border-border bg-transparent px-0 py-3 text-foreground outline-none transition-colors "
+                        className={`${fieldClass} cursor-pointer [&>option]:bg-background [&>option]:text-foreground`}
                     >
                         <option value="" disabled>
                             {messages.form.categoryPlaceholder}
@@ -124,8 +127,8 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
                     )}
                 </div>
 
-                <div className="mt-6 flex flex-col gap-2 mb-8">
-                    <label htmlFor="message" className="text-small text-muted uppercase tracking-widest">
+                <div className="mt-6 flex flex-col gap-2 mb-2">
+                    <label htmlFor="message" className="text-xs text-muted uppercase tracking-widest">
                         {messages.form.message}
                     </label>
                     <textarea
@@ -134,7 +137,7 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
                         {...register("message")}
                         aria-invalid={!!errors.message}
                         aria-describedby={errors.message ? "message-error" : undefined}
-                        className="resize-y border-b border-border bg-transparent px-0 py-3 text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
+                        className={`${fieldClass} min-h-36 resize-y`}
                         placeholder={messages.form.messagePlaceholder}
                     />
                     {errors.message && (
@@ -145,7 +148,7 @@ export const CustomForm = ({ className, submit, onEdit, isPending }: Props) => {
                 </div>
 
                 <PrimaryButton
-                    bgColor="bg-shert/70"
+                    bgColor="bg-transparent"
                     type="submit"
                     disabled={isPending}
                     content={isPending ? messages.form.sending : messages.form.send}

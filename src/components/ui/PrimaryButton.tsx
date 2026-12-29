@@ -17,7 +17,7 @@ export const PrimaryButton = ({
     <button
         type="button"
         {...buttonProps}
-        className={`w-full rounded-2xl border border-title ${bgColor} text-gray-200 flex flex-row justify-center items-center py-4 px-2 my-6 lg:w-auto lg:mx-auto lg:min-w-48 lg:px-8 transition-[color,background-color,border-color,transform] duration-300 ease-out motion-reduce:transition-none enabled:hover:cursor-pointer enabled:hover:bg-border enabled:hover:border-muted enabled:active:scale-[0.98] enabled:active:bg-shert motion-reduce:transform-none disabled:opacity-60 disabled:cursor-wait`}
+        className={`mx-auto my-6 flex w-full items-center justify-center rounded-full border border-title/40 ${bgColor} px-10 py-3.5 font-serif text-lg tracking-[0.2em] uppercase text-title transition-[color,background-color,border-color,box-shadow,letter-spacing,transform] duration-300 ease-out lg:w-auto lg:min-w-60 enabled:hover:cursor-pointer enabled:hover:border-title enabled:hover:bg-title enabled:hover:text-background enabled:hover:tracking-[0.26em] enabled:hover:shadow-lg enabled:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-title disabled:cursor-wait disabled:opacity-60 motion-reduce:transform-none motion-reduce:transition-none`}
         style={{ color: contentColor }}
     >
         {content}

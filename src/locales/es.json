@@ -19,6 +19,9 @@
     "notFound": "Proyecto no encontrado",
     "pageNotFound": "Página no encontrada",
     "backHome": "Volver al inicio",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "seek": "Avanzar o retroceder en",
     "description": "Descripción",
     "director": "Dirección",
     "directedBy": "Dirigido por",
@@ -38,7 +41,11 @@
     "about": "Componer para los espacios entre palabras",
     "contact": "Hagamos música",
     "gallery": "Todos los proyectos",
-    "viewAll": "Ver todos los proyectos"
+    "viewAll": "Ver todos los proyectos",
+    "moreProjects": "Más proyectos",
+    "selectedSubtitle": "Una selección de bandas sonoras recientes.",
+    "aboutSubtitle": "Compositor y cantautor.",
+    "contactSubtitle": "Cuéntame tu proyecto."
   },
   "about": {
     "p1": "Soy Erik Lindström, compositor de cine afincado en Estocolmo. Mi trabajo abarca texturas orquestales, de cámara y electrónicas, al servicio de la narrativa y la contención. Creo que la banda sonora más poderosa suele ser la que el público no percibe conscientemente.",
@@ -47,6 +54,7 @@
   },
   "video": {
     "scoring": {
+      "subtitle": "Música para la imagen.",
       "title": "Bandas sonoras",
       "caption": "Trail of Light — Concurso Internacional de Música de Cine de Berlín 2024."
     },

@@ -20,6 +20,14 @@
   --text-heading: 1.7rem;
   --text-body: 1rem;
   --text-small: 0.6rem;
+
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 [data-theme="light"] {
@@ -31,6 +39,16 @@
   --color-title: #29445a;
   --color-card: #ffffff;
   --color-overlay: rgba(245, 243, 239, 0.82);
+}
+
+/* El gris secundario y las líneas generales casi no se ven sobre el fondo oscuro de la ficha */
+[data-theme="dark"] .project-detail {
+  --color-muted: #a8a6a3;
+  --color-border: #4d4b49;
+}
+
+[data-theme="light"] .project-detail {
+  --color-border: #858b96;
 }
 
 @media (min-width: 1024px) {

@@ -1,5 +1,11 @@
 import type { Poster } from "../types/poster.interface";
 
+// Grabaciones libres de Wikimedia Commons, provisionales hasta tener la música real
+const SAMPLE_TRACKS = [
+  { title: "Chopin — Nocturne Op. 9 No. 2", src: "/audio/nocturne-op9-no2.mp3" },
+  { title: "Chopin — Nocturne in C minor, B. 108", src: "/audio/nocturne-c-minor.mp3" },
+];
+
 const POSTER_ENTRIES = [
   {
     id: "hvila",
@@ -12,6 +18,7 @@ const POSTER_ENTRIES = [
     alt: "Dramatic road lined with dark trees",
     description: "A quiet road unfolds beneath a canopy of dark, watchful trees.",
     largeDescription: "Hvíla follows a quiet road beneath a canopy of dark, watchful trees. The music builds a restrained sense of anticipation, balancing the openness of the journey with the hidden weight of what lies beyond the frame.",
+    tracks: [SAMPLE_TRACKS[0]],
   },
   {
     id: "skuggi",
@@ -24,6 +31,7 @@ const POSTER_ENTRIES = [
     alt: "Solitary figure walking between trees at dusk",
     description: "A solitary journey through a quiet forest at dusk.",
     largeDescription: "Skuggi follows a solitary figure moving through a quiet forest at dusk, where fading light and long shadows turn the journey inward. The score traces the space between uncertainty and calm, allowing each step to linger in the silence.",
+    tracks: [SAMPLE_TRACKS[1]],
   },
   {
     id: "nacht",
@@ -36,6 +44,7 @@ const POSTER_ENTRIES = [
     alt: "Dimly lit gas station at night under a single overhead light",
     description: "A nocturnal encounter beneath the lonely glow of a gas station.",
     largeDescription: "Nacht captures the stillness of a late-night encounter beneath the lonely glow of a gas station. Sparse textures and distant harmonies create a suspended moment in which isolation becomes strangely intimate.",
+    tracks: [SAMPLE_TRACKS[0]],
   },
   {
     id: "stille",
@@ -48,6 +57,7 @@ const POSTER_ENTRIES = [
     alt: "Silhouette of a lone figure against an empty landscape",
     description: "A lone silhouette suspended in a vast and silent landscape.",
     largeDescription: "Stille is a study of distance, silence, and the fragile presence of a lone figure in an open landscape. Its orchestral language grows slowly, revealing emotion through restraint rather than spectacle.",
+    tracks: [SAMPLE_TRACKS[1]],
   },
   {
     id: "fjord",
@@ -59,6 +69,7 @@ const POSTER_ENTRIES = [
     alt: "Mountain shrouded in white clouds and mist",
     description: "An atmospheric passage through mountains, clouds, and shifting mist.",
     largeDescription: "Fjord moves through a landscape shaped by mountains, cloud, and shifting mist. The music follows those changing contours with broad, atmospheric passages that suggest both the scale of nature and the intimacy of moving through it.",
+    tracks: [SAMPLE_TRACKS[0]],
   },
   {
     id: "skog",
@@ -70,6 +81,7 @@ const POSTER_ENTRIES = [
     alt: "Lone cyclist moving through a dark forest at night",
     description: "A solitary ride through the deep textures of a forest after dark.",
     largeDescription: "Skog explores the rhythm of a solitary ride through a forest after dark. Ambient textures, subtle pulses, and deep layers of sound mirror the movement between branches, shadows, and open stretches of road.",
+    tracks: [SAMPLE_TRACKS[1]],
   },
   {
     id: "drift",
@@ -81,6 +93,7 @@ const POSTER_ENTRIES = [
     alt: "Abstract atmospheric dark cinematic composition",
     description: "A drifting study in shadow, movement, and cinematic atmosphere.",
     largeDescription: "Drift is an abstract cinematic study in movement and shadow. Its score resists a fixed destination, allowing fragments of sound to gather, separate, and form an atmosphere that feels perpetually in motion.",
+    tracks: [SAMPLE_TRACKS[0]],
   },
   {
     id: "echo",
@@ -92,6 +105,7 @@ const POSTER_ENTRIES = [
     alt: "Moody atmospheric film poster on a wall",
     description: "An intimate chamber piece shaped by memory and lingering echoes.",
     largeDescription: "Echo turns memory into an intimate chamber language. Small gestures and lingering repetitions create the feeling of a room after someone has left, where the past remains present in every returning sound.",
+    tracks: [SAMPLE_TRACKS[1]],
   },
 ] as const satisfies readonly Poster[];
 

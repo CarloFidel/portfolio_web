@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { PATHS } from "../../constants/paths.constatnts";
 import { useLanguage } from "../../contexts/language/LanguageContext";
 import type { Poster } from "../../types/poster.interface";
+import { AudioPlayer } from "../ui/AudioPlayer";
 
 const categoryKeys = {
     "Original Score": "original",
@@ -21,12 +22,12 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
     const copy = messages.projects[project.id];
 
     return (
-        <section className="relative hidden min-h-[85vh] overflow-hidden px-(--desktop-gutter) pb-24 pt-32 lg:block" aria-labelledby="desktop-project-title">
+        <section className="project-detail relative hidden overflow-hidden px-(--desktop-gutter) pb-8 pt-20 lg:block" aria-labelledby="desktop-project-title">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                 <img
                     src={project.img}
                     alt=""
-                    className="absolute right-[-8%]] top-[12%] h-[80%] w-3/4 object-cover opacity-[0.85] blur-lg"
+                    className="absolute -right-[8%] -top-[12%] h-[80%] w-3/4 object-cover opacity-50 blur-lg"
                     style={{
                         maskImage: "linear-gradient(to right, transparent 0%, black 30%), linear-gradient(to bottom, black 60%, transparent 100%)",
                         maskComposite: "intersect",
@@ -45,7 +46,7 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
                     <ArrowLeft size={17} aria-hidden="true" /> {messages.ui.backToGallery}
                 </Link>
 
-                <div className="mt-12 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-[clamp(48px,7vw,144px)]">
+                <div className="mt-5 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-[clamp(48px,7vw,144px)]">
                     <motion.figure
                         className="w-full max-w-110"
                         initial={reduceMotion ? false : { opacity: 0 }}
@@ -91,6 +92,11 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
                             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground">
                                 {copy?.detail ?? project.largeDescription}
                             </p>
+                            {project.tracks?.map((track) => (
+                                <div key={track.src} className="mt-8 max-w-2xl">
+                                    <AudioPlayer src={track.src} title={track.title} />
+                                </div>
+                            ))}
                         </motion.div>
                     </div>
                 </div>
