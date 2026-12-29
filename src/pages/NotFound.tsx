@@ -1,4 +1,5 @@
-import { ArrowLeft } from "lucide-react";
+import { MorphIcon } from "morphicons/react";
+import { ArrowLeft } from "lucide";
 import { Link } from "react-router";
 import { PATHS } from "../constants/paths.constatnts";
 import { useLanguage } from "../contexts/language/LanguageContext";
@@ -14,7 +15,7 @@ const NotFound = () => {
         to={PATHS.HOME}
         className="mt-10 inline-flex items-center gap-2 text-sm uppercase text-muted transition-colors hover:text-foreground"
       >
-        <ArrowLeft size={16} aria-hidden="true" /> {messages.ui.backHome}
+        <MorphIcon icon={ArrowLeft} strokeWidth={1} size={16} aria-hidden="true" /> {messages.ui.backHome}
       </Link>
     </section>
   );

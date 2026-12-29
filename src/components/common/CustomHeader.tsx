@@ -123,7 +123,7 @@ export const CustomHeader = () => {
               <MorphIcon
                 icon={langSwitchActive ? Map : Globe}
                 size={16} spring={"smooth"}
-                strokeWidth={theme === 'dark' ? 1 : 1.5}
+                strokeWidth={1}
                 color="currentColor"
               />
             </button>
@@ -150,7 +150,7 @@ export const CustomHeader = () => {
           <MorphIcon
             icon={theme === 'dark' ? Sun : Moon}
             size={18} spring={"smooth"}
-            strokeWidth={theme === 'dark' ? 1 : 1.5}
+            strokeWidth={1}
             color="currentColor"
             onClick={toggleTheme}
             className="cursor-pointer"
@@ -165,7 +165,7 @@ export const CustomHeader = () => {
               icon={menuOpen ? X : Menu}
               size={25} spring={"bouncy"}
               color="currentColor"
-              strokeWidth={theme === 'dark' ? 1 : 1.5}
+              strokeWidth={1}
             />
           </button>
 

@@ -1,4 +1,5 @@
-import { ArrowLeft } from "lucide-react";
+import { MorphIcon } from "morphicons/react";
+import { ArrowLeft } from "lucide";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
 import { PATHS } from "../../constants/paths.constatnts";
@@ -43,7 +44,7 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
                     to={PATHS.WORKS_PAGE}
                     className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
                 >
-                    <ArrowLeft size={17} aria-hidden="true" /> {messages.ui.backToGallery}
+                    <MorphIcon icon={ArrowLeft} strokeWidth={1} size={17} aria-hidden="true" /> {messages.ui.backToGallery}
                 </Link>
 
                 <div className="mt-5 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-[clamp(48px,7vw,144px)]">

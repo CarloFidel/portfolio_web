@@ -1,6 +1,7 @@
 import { WorkDetailDesktop } from "../components/works/WorkDetailDesktop";
 import { useLanguage } from "../contexts/language/LanguageContext";
-import { ArrowLeft } from "lucide-react";
+import { MorphIcon } from "morphicons/react";
+import { ArrowLeft } from "lucide";
 import { Link, useNavigate, useParams } from "react-router";
 import { POSTERS } from "../constants/data.constants";
 import { CustomCard } from "../components/common/CustomCard";
@@ -27,7 +28,7 @@ export const WorkDetail = () => {
     return (
       <section className="mx-auto min-h-[70vh] max-w-7xl md:max-w-none md:mx-0 md:w-full px-6 pb-24 pt-32 md:px-10 lg:px-[var(--desktop-gutter)]">
         <Link to="/#work" className="inline-flex items-center gap-2 text-sm uppercase text-muted transition-colors hover:text-foreground">
-          <ArrowLeft size={16} /> {messages.ui.back}
+          <MorphIcon icon={ArrowLeft} strokeWidth={1} size={16} /> {messages.ui.back}
         </Link>
         <h1 className="mt-16 font-serif text-5xl text-title">{messages.ui.notFound}</h1>
       </section>
@@ -50,7 +51,7 @@ export const WorkDetail = () => {
           exit="exit"
         >
           <div className="absolute z-50 top-20 left-10 flex flex-row items-center gap-2" onClick={() => navigate(-1)}>
-            <ArrowLeft size={14} color="#6b6b6b" />
+            <MorphIcon icon={ArrowLeft} strokeWidth={1} size={14} color="#6b6b6b" />
             <p
               className="text-sm text-muted leading-2.5 font-light uppercase transition-colors duration-200 hover:text-foreground">
               {messages.ui.backShort}

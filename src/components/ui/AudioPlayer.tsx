@@ -1,8 +1,9 @@
-import { Pause, Play } from "lucide-react";
+import { MorphIcon } from "morphicons/react";
+import { Pause, Play } from "lucide";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../../contexts/language/LanguageContext";
 
-const BARS = 90;
+const BARS = 130;
 const FLAT_PEAKS: number[] = Array(BARS).fill(0.08);
 
 // La ficha monta la versión móvil y la de escritorio: así cada audio se analiza una sola vez
@@ -80,7 +81,6 @@ export const AudioPlayer = ({ src, title }: Props) => {
     };
 
     const progress = duration ? time / duration : 0;
-    const Icon = playing ? Pause : Play;
 
     return (
         <div className="flex w-full items-center gap-4">
@@ -100,16 +100,16 @@ export const AudioPlayer = ({ src, title }: Props) => {
                 aria-label={`${playing ? messages.ui.pause : messages.ui.play} ${title}`}
                 className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border text-title transition-opacity hover:opacity-70"
             >
-                <Icon size={18} aria-hidden="true" />
+                <MorphIcon icon={playing ? Pause : Play} reducedMotion="user" size={18} strokeWidth={1} aria-hidden="true" />
             </button>
             <div className="min-w-0 flex-1">
                 <p className="truncate text-sm text-foreground">{title}</p>
                 <div className="relative mt-2 h-12 rounded has-focus-visible:outline-2 has-focus-visible:outline-title">
-                    <div className="flex h-full items-center gap-px" aria-hidden="true">
+                    <div className="flex h-full items-center justify-between" aria-hidden="true">
                         {peaks.map((peak, index) => (
                             <span
                                 key={index}
-                                className={`flex-1 rounded-full ${index / BARS < progress ? "bg-title" : "bg-muted/40"}`}
+                                className={`w-px shrink-0 rounded-full md:w-0.5 ${index / BARS < progress ? "bg-title" : "bg-muted/40"}`}
                                 style={{ height: `${peak * 100}%` }}
                             />
                         ))}
