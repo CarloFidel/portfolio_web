@@ -2,6 +2,7 @@ import { useLanguage } from "../../contexts/language/LanguageContext";
 import { useSendForm } from "../../hooks/useSendForm";
 import { CustomForm } from "../common/CustomForm";
 import { Loader } from "../ui/Loader";
+import { Toast } from "../ui/Toast";
 
 export const FormSection = () => {
     const { messages } = useLanguage();
@@ -22,8 +23,8 @@ export const FormSection = () => {
                 isPending={isPending}
             />
             {isPending && <div role="status" aria-label={messages.form.sending}><Loader /></div>}
-            {isSuccess && <p role="status" className="text-foreground">{messages.form.success}</p>}
-            {isError && <p role="alert" className="text-red-500">{errorMessage}</p>}
+            <Toast open={isSuccess} message={messages.form.success} closeLabel={messages.ui.close} onClose={reset} />
+            <Toast variant="error" open={isError} message={errorMessage ?? ""} closeLabel={messages.ui.close} onClose={reset} />
         </section>
     );
 };
