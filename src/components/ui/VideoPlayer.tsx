@@ -6,9 +6,11 @@ interface Props {
     posterUrl: string
     /** En la portada arranca solo, en silencio y en bucle; en la ficha lo controla el usuario */
     autoPlay?: boolean
+    /** Arranca con sonido al montarse, tras un clic del usuario */
+    startPlaying?: boolean
 }
 
-export const VideoPlayer = ({ videoUrl, posterUrl, autoPlay = true }: Props) => {
+export const VideoPlayer = ({ videoUrl, posterUrl, autoPlay = true, startPlaying = false }: Props) => {
 
     const [isScrolling, setIsScrolling] = useState<boolean>(false)
 
@@ -33,6 +35,7 @@ export const VideoPlayer = ({ videoUrl, posterUrl, autoPlay = true }: Props) => 
             height="auto"
             className='rounded-2xl'
             preload="metadata"
+            autoPlay={startPlaying}
             loop={autoPlay}
             muted={autoPlay}
             playing={autoPlay ? isScrolling : undefined}

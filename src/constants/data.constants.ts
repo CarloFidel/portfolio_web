@@ -1,11 +1,15 @@
 import type { Poster } from "../types/poster.interface";
 import berlinContest2024 from "../assets/project_images/berlin_contest_2024.webp";
-import { MEDIA_PATHS } from "./assets.constants";
+import { MEDIA_PATHS, PROJECT_AUDIO, PROJECT_IMAGES } from "./assets.constants";
 
 // Grabaciones libres de Wikimedia Commons, provisionales hasta tener la música real
 const SAMPLE_TRACKS = [
   { title: "Chopin — Nocturne Op. 9 No. 2", src: "/audio/nocturne-op9-no2.mp3" },
   { title: "Chopin — Nocturne in C minor, B. 108", src: "/audio/nocturne-c-minor.mp3" },
+  { title: "Tender and darkness", src: PROJECT_AUDIO.DE_RAPTUS.TENDER_DARK },
+  { title: "Tention", src: PROJECT_AUDIO.DE_RAPTUS.TENTION },
+  { title: "Theme changed", src: PROJECT_AUDIO.DE_RAPTUS.THEME_CHANGED },
+  { title: "No more", src: PROJECT_AUDIO.DE_RAPTUS.NO_MORE },
 ];
 
 //
@@ -26,30 +30,30 @@ const PROJECT = [
     videoPosterUrl: MEDIA_PATHS.POSTER_LANDING
   },
   {
-    id: "skuggi",
+    id: "mujeres-que-suenan",
     featured: true,
-    title: "Skuggi",
+    title: "Mujeres que sueñan un país",
     year: "2023",
-    director: "TBA",
-    categories: "Original Score & Sound Design",
-    img: "https://images.unsplash.com/photo-1489846986031-7cea03ab8fd0?w=600&h=900&fit=crop&auto=format",
-    alt: "Solitary figure walking between trees at dusk",
-    description: "A solitary journey through a quiet forest at dusk.",
-    largeDescription: "Skuggi follows a solitary figure moving through a quiet forest at dusk, where fading light and long shadows turn the journey inward. The score traces the space between uncertainty and calm, allowing each step to linger in the silence.",
+    director: "Fernando Fraguela",
+    categories: "Original Score",
+    img: PROJECT_IMAGES.MUJERES_QUE_SUEÑAN,
+    alt: "Mujeres que sueñan un país poster",
+    description: "A score for the documentary film 'Mujeres que sueñan un país'",
+    largeDescription: "Mujeres que sueñan un país is a score for the documentary film 'Mujeres que sueñan un país'. The score is a mix of classical and electronic approaches, with strings as supporting emotional elements and a minimal use of percussion. ",
     tracks: [SAMPLE_TRACKS[1]],
   },
   {
-    id: "nacht",
+    id: "de_raptus",
     featured: true,
-    title: "Nacht",
-    year: "2023",
-    director: "TBA",
-    categories: "Original Score",
-    img: "https://images.unsplash.com/photo-1572283046480-e990be92d301?w=600&h=900&fit=crop&auto=format",
-    alt: "Dimly lit gas station at night under a single overhead light",
-    description: "A nocturnal encounter beneath the lonely glow of a gas station.",
-    largeDescription: "Nacht captures the stillness of a late-night encounter beneath the lonely glow of a gas station. Sparse textures and distant harmonies create a suspended moment in which isolation becomes strangely intimate.",
-    tracks: [SAMPLE_TRACKS[0]],
+    title: "De Raptus",
+    year: "2026",
+    director: "Ivette Ávila",
+    categories: "Original Score & Sound Design",
+    img: PROJECT_IMAGES.DE_RAPTUS,
+    alt: "De Raptus poster",
+    description: "A score for the documentary film 'De Raptus' made from real statement of victims of male violence",
+    largeDescription: "De Raptus is a score for the documentary film 'De Raptus' made from real statement of victims of male violence. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery.",
+    tracks: [SAMPLE_TRACKS[2], SAMPLE_TRACKS[3], SAMPLE_TRACKS[5]],
   },
   {
     id: "stille",
@@ -117,5 +121,8 @@ const PROJECT = [
 export type PosterTitle = (typeof PROJECT)[number]["title"];
 
 export const POSTERS: Poster[] = PROJECT.map((poster) => ({ ...poster }));
+
+// La vista de lista solo muestra los proyectos que tienen algo que escuchar
+export const LIST_PROJECTS: Poster[] = POSTERS.filter((poster) => poster.tracks?.length);
 
 export const SELECTED_WORKS: Poster[] = POSTERS.filter((poster) => poster.featured);

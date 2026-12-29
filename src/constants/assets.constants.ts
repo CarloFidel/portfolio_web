@@ -9,6 +9,12 @@ import videoLanding from '../assets/video/berlin_contest.mp4'
 import videoBratislava from '../assets/video/bratislava_orchestra.mp4'
 import posterLanding from '../assets/posters/berlin_contest.jpg'
 import posterBratislava from '../assets/posters/bratislava_orchestra.jpg'
+import posterMujeresQueSueñan from '../assets/project_images/mujeres_que_suenan.jpg'
+import posterDeRaptus from '../assets/project_images/poster_de_raptus.jpeg'
+import raptusTenderDark from '../assets/audio/de_raptus/tender_dark.mp3'
+import raptusTention from '../assets/audio/de_raptus/tention.mp3'
+import raptusThemeChanged from '../assets/audio/de_raptus/theme_changed.mp3'
+import raptusNoMore from '../assets/audio/de_raptus/no_more.mp3'
 
 
 
@@ -35,4 +41,19 @@ export const MEDIA_PATHS = {
     POSTER_LANDING: posterLanding,
     POSTER_BRATISLAVA: posterBratislava,
     
+}
+
+export const PROJECT_IMAGES = {
+    BERLIN_CONTEST: posterLanding,
+    MUJERES_QUE_SUEÑAN: posterMujeresQueSueñan,
+    DE_RAPTUS: posterDeRaptus,
+}
+
+export const PROJECT_AUDIO = {
+    DE_RAPTUS: {
+        TENDER_DARK: raptusTenderDark,
+        TENTION: raptusTention,
+        THEME_CHANGED: raptusThemeChanged,
+        NO_MORE: raptusNoMore,
+    },
 }

@@ -5,9 +5,10 @@ import { ArrowLeft } from "lucide";
 import { Link, useNavigate, useParams } from "react-router";
 import { POSTERS } from "../constants/data.constants";
 import { CustomCard } from "../components/common/CustomCard";
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { fadeEfectHero } from "../config/animation/fade.animation.hero";
-import { VideoPlayer } from "../components/ui/VideoPlayer";
+import { BackButton } from "../components/ui/BackButton";
+import { VideoModal } from "../components/works/VideoModal";
 import { AudioPlayer } from "../components/ui/AudioPlayer";
 import { RelatedProjects } from "../components/works/RelatedProjects";
 import { Fragment, useEffect } from "react";
@@ -16,6 +17,7 @@ import { Fragment, useEffect } from "react";
 export const WorkDetail = () => {
   const { messages } = useLanguage();
   const { projectId } = useParams();
+  const reduceMotion = useReducedMotion();
   const project = POSTERS.find((poster) => poster.id === projectId);
 
   const navigate = useNavigate()
@@ -43,7 +45,15 @@ export const WorkDetail = () => {
     <section className="project-detail flex flex-col justify-center items-center w-full lg:hidden "
 
     >
-      <article className="relative bg-cover w-full h-136 mask-t-from-500" style={{ backgroundImage: `url(${project.img})`, backgroundRepeat: 'none' }}>
+      <article className="relative w-full h-136 overflow-hidden mask-t-from-500">
+        <motion.div
+          className="absolute inset-0 bg-cover"
+          style={{ backgroundImage: `url(${project.img})` }}
+          initial={{ scale: 1 }}
+          animate={{ scale: reduceMotion ? 1 : 1.12 }}
+          transition={{ duration: 2.5, ease: "easeOut" }}
+          aria-hidden="true"
+        />
         <motion.div
           className="absolute w-full h-full backdrop-blur-md flex justify-center items-center"
           variants={fadeEfectHero(0.8, 0.1)}
@@ -51,18 +61,13 @@ export const WorkDetail = () => {
           animate="visible"
           exit="exit"
         >
-          <div className="absolute z-50 top-20 left-10 flex flex-row items-center gap-2" onClick={() => navigate(-1)}>
-            <MorphIcon icon={ArrowLeft} strokeWidth={1} size={14} color="#6b6b6b" />
-            <p
-              className="text-sm text-muted leading-2.5 font-light uppercase transition-colors duration-200 hover:text-foreground">
-              {messages.ui.backShort}
-            </p>
-          </div>
+          <BackButton onClick={() => navigate(-1)} label={messages.ui.backShort} className="absolute z-50 top-20 left-6" />
 
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "tween", duration: 1, delay: 0.8 }}
+            className="relative"
           >
             <CustomCard
               id={project.id}
@@ -72,6 +77,7 @@ export const WorkDetail = () => {
               type="vertical"
               border
             />
+            {project.videoUrl && <VideoModal title={project.title} videoUrl={project.videoUrl} posterUrl={project.videoPosterUrl ?? project.img} />}
           </motion.div>
 
         </motion.div>
@@ -98,11 +104,6 @@ export const WorkDetail = () => {
           <p className="mt-6 max-w-4xl text-lg leading-relaxed text-foreground">
             {messages.projects[project.id]?.detail ?? project.largeDescription}
           </p>
-          {project.videoUrl && (
-              <div className="mt-8 max-w-[420px]">
-                  <VideoPlayer videoUrl={project.videoUrl} posterUrl={project.videoPosterUrl ?? project.img} autoPlay={false} />
-              </div>
-          )}
           {project.tracks?.map((track) => (
             <div key={track.src} className="mt-8 max-w-4xl">
               <AudioPlayer src={track.src} title={track.title} />

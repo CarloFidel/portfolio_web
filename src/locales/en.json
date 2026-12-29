@@ -20,6 +20,8 @@
     "pageNotFound": "Page not found",
     "backHome": "Back to home",
     "close": "Close",
+    "gridView": "Grid view",
+    "listView": "List view",
     "play": "Play",
     "pause": "Pause",
     "seek": "Seek in",
@@ -107,6 +109,16 @@
     "location": "Barcelona, Spain"
   },
   "projects": {
+    "berlin_2024": {
+      "description": "An epic and adventurous score for the short film 'Trail of Light'.",
+      "detail": "An epic and adventurous score for the short film 'Trail of Light'. It mixes classical and modern elements to create a sense of adventure and mystery.",
+      "alt": "Trail of Light poster"
+    },
+    "mujeres-que-suenan": {
+      "description": "A score for the documentary film 'Mujeres que sueñan un país'.",
+      "detail": "A score for the documentary film 'Mujeres que sueñan un país'. It mixes classical and electronic approaches, with strings as emotional support and a minimal use of percussion.",
+      "alt": "Mujeres que sueñan un país poster"
+    },
     "hvila": {
       "description": "A quiet road unfolds beneath a canopy of dark, watchful trees.",
       "detail": "Hvíla follows a quiet road beneath a canopy of dark, watchful trees. The music builds a restrained sense of anticipation, balancing the openness of the journey with the hidden weight of what lies beyond the frame.",
@@ -165,6 +177,7 @@
     "years": "9 yrs"
   },
   "scoreCategories": {
+    "rescore": "Rescore for the contest",
     "original": "Original Score",
     "soundDesign": "Original Score & Sound Design",
     "orchestral": "Orchestral Score",

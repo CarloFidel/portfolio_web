@@ -20,6 +20,8 @@
     "pageNotFound": "Pàgina no trobada",
     "backHome": "Tornar a l'inici",
     "close": "Tancar",
+    "gridView": "Vista de quadrícula",
+    "listView": "Vista de llista",
     "play": "Reproduir",
     "pause": "Pausar",
     "seek": "Avançar o retrocedir a",
@@ -107,6 +109,16 @@
     "location": "Barcelona, Espanya"
   },
   "projects": {
+    "berlin_2024": {
+      "description": "Una partitura èpica i aventurera per al curtmetratge 'Trail of Light'.",
+      "detail": "Una partitura èpica i aventurera per al curtmetratge 'Trail of Light'. Combina elements clàssics i moderns per crear una sensació d'aventura i misteri.",
+      "alt": "Pòster de Trail of Light"
+    },
+    "mujeres-que-suenan": {
+      "description": "La música del documental 'Mujeres que sueñan un país'.",
+      "detail": "Banda sonora del documental 'Mujeres que sueñan un país'. Combina un enfocament clàssic i electrònic, amb les cordes com a suport emocional i un ús mínim de la percussió.",
+      "alt": "Pòster de Mujeres que sueñan un país"
+    },
     "hvila": {
       "description": "Un camí tranquil s’obre sota una volta d’arbres foscos i atents.",
       "detail": "Hvíla segueix un camí tranquil sota una volta d’arbres foscos. La música crea una anticipació continguda, equilibrant l’amplitud del viatge amb el pes ocult del que queda fora de camp.",
@@ -165,6 +177,7 @@
     "years": "9 anys"
   },
   "scoreCategories": {
+    "rescore": "Nova banda sonora per al concurs",
     "original": "Banda sonora original",
     "soundDesign": "Banda sonora original i disseny sonor",
     "orchestral": "Partitura orquestral",
