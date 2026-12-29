@@ -91,7 +91,7 @@ vite/         Contact endpoint for local development
 
 1. Add the project to `POSTER_ENTRIES` in [`src/constants/data.constants.ts`](src/constants/data.constants.ts), following the [`Poster`](src/types/poster.interface.ts) type. The `id` is used in the project's URL.
 2. Add its copy (`description`, `detail` and `alt`) under `projects.<id>` in `en.json`, `es.json` and `ca.json`.
-3. If it should appear in the selected works, also check `SELECTED_WORKS` in the same data file.
+3. To show it in the selected works, add `featured: true` to the project.
 
 ### Editing copy
 

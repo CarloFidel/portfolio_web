@@ -11,4 +11,5 @@ export interface Poster {
     alt?: string;
     tracks?: { title: string; src: string }[];
     videoUrl?: string;
+    featured?: boolean;
 }

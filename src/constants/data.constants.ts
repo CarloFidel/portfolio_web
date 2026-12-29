@@ -3,6 +3,7 @@ import type { Poster } from "../types/poster.interface";
 const POSTER_ENTRIES = [
   {
     id: "hvila",
+    featured: true,
     title: "Hvíla",
     year: "2024",
     director: "TBA",
@@ -14,6 +15,7 @@ const POSTER_ENTRIES = [
   },
   {
     id: "skuggi",
+    featured: true,
     title: "Skuggi",
     year: "2023",
     director: "TBA",
@@ -25,6 +27,7 @@ const POSTER_ENTRIES = [
   },
   {
     id: "nacht",
+    featured: true,
     title: "Nacht",
     year: "2023",
     director: "TBA",
@@ -36,6 +39,7 @@ const POSTER_ENTRIES = [
   },
   {
     id: "stille",
+    featured: true,
     title: "Stille",
     year: "2022",
     director: "TBA",
@@ -95,50 +99,4 @@ export type PosterTitle = (typeof POSTER_ENTRIES)[number]["title"];
 
 export const POSTERS: Poster[] = POSTER_ENTRIES.map((poster) => ({ ...poster }));
 
-export const SELECTED_WORKS: Poster[] = [
-  {
-    id: "hvila",
-    title: "Hvíla",
-    year: "2024",
-    director: "TBA",
-    categories: "Original Score",
-    img: "https://images.unsplash.com/photo-1667857431728-00884201d629?w=600&h=900&fit=crop&auto=format",
-    alt: "Dramatic road lined with dark trees",
-    description: "A quiet road unfolds beneath a canopy of dark, watchful trees.",
-    largeDescription: "Hvíla follows a quiet road beneath a canopy of dark, watchful trees. The music builds a restrained sense of anticipation, balancing the openness of the journey with the hidden weight of what lies beyond the frame.",
-  },
-  {
-    id: "skuggi",
-    title: "Skuggi",
-    year: "2023",
-    director: "TBA",
-    categories: "Original Score & Sound Design",
-    img: "https://images.unsplash.com/photo-1489846986031-7cea03ab8fd0?w=600&h=900&fit=crop&auto=format",
-    alt: "Solitary figure walking between trees at dusk",
-    description: "A solitary journey through a quiet forest at dusk.",
-    largeDescription: "Skuggi follows a solitary figure moving through a quiet forest at dusk, where fading light and long shadows turn the journey inward. The score traces the space between uncertainty and calm, allowing each step to linger in the silence.",
-  },
-  {
-    id: "nacht",
-    title: "Nacht",
-    year: "2023",
-    director: "TBA",
-    categories: "Original Score",
-    img: "https://images.unsplash.com/photo-1572283046480-e990be92d301?w=600&h=900&fit=crop&auto=format",
-    alt: "Dimly lit gas station at night under a single overhead light",
-    description: "A nocturnal encounter beneath the lonely glow of a gas station.",
-    largeDescription: "Nacht captures the stillness of a late-night encounter beneath the lonely glow of a gas station. Sparse textures and distant harmonies create a suspended moment in which isolation becomes strangely intimate.",
-  },
-  {
-    id: "stille",
-    title: "Stille",
-    year: "2022",
-    director: "TBA",
-    categories: "Orchestral Score",
-    img: "https://images.unsplash.com/photo-1611419010196-a360856fc42f?w=600&h=900&fit=crop&auto=format",
-    alt: "Silhouette of a lone figure against an empty landscape",
-    description: "A lone silhouette suspended in a vast and silent landscape.",
-    largeDescription: "Stille is a study of distance, silence, and the fragile presence of a lone figure in an open landscape. Its orchestral language grows slowly, revealing emotion through restraint rather than spectacle.",
-  },
-
-]
+export const SELECTED_WORKS: Poster[] = POSTERS.filter((poster) => poster.featured);
