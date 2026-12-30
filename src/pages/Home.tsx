@@ -15,7 +15,7 @@ const Home = () => {
         section="orchestral"
         videoUrl={MEDIA_PATHS.VIDEO_BRATISLAVA}
         posterUrl={MEDIA_PATHS.POSTER_BRATISLAVA}
-        workTitle="Stille"
+        workTitle="La culpa es de la salamandra"
       />
       <SelectedWorksSection />
       <AboutSection />
