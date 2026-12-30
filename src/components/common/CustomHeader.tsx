@@ -70,7 +70,7 @@ export const CustomHeader = () => {
       exit="exit"
 
     >
-      <div className="max-w-8xl mx-auto md:max-w-none md:mx-0 md:w-full px-6 md:px-10 lg:px-[var(--desktop-gutter)] h-16 flex items-center justify-between">
+      <div className="mx-auto w-full max-w-360 px-6 md:px-10 lg:px-[var(--desktop-gutter)] h-16 flex items-center justify-between">
         <a
           href="/"
           className="flex items-center font-serif text-title leading-0.5 tracking-tight"
@@ -153,7 +153,8 @@ export const CustomHeader = () => {
             strokeWidth={1}
             color="currentColor"
             onClick={toggleTheme}
-            className="cursor-pointer"
+            // Oculto por ahora: quitar "hidden" para volver a ofrecer el tema claro
+            className="hidden cursor-pointer"
 
           />
           <button
