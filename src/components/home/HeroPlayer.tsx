@@ -58,6 +58,8 @@ interface Props {
 export const HeroPlayer = ({ lineSlot }: Props) => {
     const { messages } = useLanguage();
     const reduceMotion = useReducedMotion();
+    // Mientras nadie haya pulsado play, un anillo invita a hacerlo
+    const [hasPlayed, setHasPlayed] = useState(false);
     const audioRef = useRef<HTMLAudioElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const contextRef = useRef<AudioContext | null>(null);
@@ -223,20 +225,35 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
                 preload="metadata"
                 onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
                 onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
-                onPlay={() => setPlaying(true)}
+                onPlay={() => {
+                    setPlaying(true);
+                    setHasPlayed(true);
+                }}
                 onPause={() => setPlaying(false)}
                 onEnded={() => select((index + 1) % TRACKS.length)}
             />
 
             <div className="flex items-center gap-2 rounded-2xl p-3 max-md:border max-md:border-title/15 max-md:backdrop-blur-[3px] lg:p-0">
-                <button
-                    type="button"
-                    onClick={toggle}
-                    aria-label={`${playing ? messages.ui.pause : messages.ui.play} ${track.title}`}
-                    className={BUTTON_CLASS}
-                >
-                    <MorphIcon icon={playing ? Pause : Play} reducedMotion="user" size={18} strokeWidth={1} aria-hidden="true" />
-                </button>
+                {/* En escritorio es un círculo sólido, el punto de mayor peso del reproductor */}
+                <div className="relative shrink-0">
+                    {!hasPlayed && !reduceMotion && (
+                        <motion.span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 rounded-full border border-hero-rose max-lg:hidden"
+                            initial={{ scale: 1, opacity: 0 }}
+                            animate={{ scale: [1, 1.6], opacity: [0.7, 0] }}
+                            transition={{ duration: 2.2, delay: 2.6, repeat: Infinity, repeatDelay: 0.6, ease: "easeOut" }}
+                        />
+                    )}
+                    <button
+                        type="button"
+                        onClick={toggle}
+                        aria-label={`${playing ? messages.ui.pause : messages.ui.play} ${track.title}`}
+                        className={`${BUTTON_CLASS} lg:!size-12 lg:!bg-hero-rose lg:!text-[#ece8e8] lg:hover:scale-105 lg:hover:!bg-hero-rose/85 lg:transition-[background-color,scale]`}
+                    >
+                        <MorphIcon icon={playing ? Pause : Play} reducedMotion="user" size={18} strokeWidth={1} aria-hidden="true" />
+                    </button>
+                </div>
                 <div className="min-w-0 flex-1">
                     <p className="truncate font-serif text-lg leading-tight text-title lg:text-hero-rose">{track.title}</p>
                     <p className="truncate text-[10px] uppercase tracking-[0.1em] text-title/75 lg:text-hero-rose/85">{track.project}</p>
