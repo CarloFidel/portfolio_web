@@ -48,7 +48,7 @@ const FIRST_TRACK = TRACKS.findIndex((track) => track.src === CULPA.MONUMENTO);
 // Vino, terracota, ocre, verde salvia, azul acero y violeta
 const TONES = ["90, 26, 46", "100, 46, 32", "102, 80, 38", "40, 76, 56", "34, 66, 98", "68, 48, 96"];
 
-const BUTTON_CLASS = "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-title/80 transition-colors hover:bg-title/5 hover:text-title focus-visible:outline-1 focus-visible:outline-title/50 lg:bg-hero-rose/14 lg:text-hero-rose lg:hover:bg-hero-rose/24 lg:hover:text-hero-rose lg:focus-visible:outline-hero-rose";
+const BUTTON_CLASS = "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-title/80 transition-colors hover:bg-title/5 hover:text-title focus-visible:outline-1 focus-visible:outline-title/50 lg:bg-title/45 lg:text-[#0c0c0c] lg:hover:bg-title/70 lg:hover:text-[#0c0c0c] lg:focus-visible:outline-title";
 
 interface Props {
     // Contenedor al pie de la hero donde se dibuja la línea divisoria
@@ -234,12 +234,12 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
             />
 
             <div className="flex items-center gap-2 rounded-2xl p-3 max-md:border max-md:border-title/15 max-md:backdrop-blur-[3px] lg:p-0">
-                {/* En escritorio es un círculo sólido, el punto de mayor peso del reproductor */}
+                {/* En escritorio es más grande que el resto: el punto de mayor peso del reproductor */}
                 <div className="relative shrink-0">
                     {!hasPlayed && !reduceMotion && (
                         <motion.span
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 rounded-full border border-hero-rose max-lg:hidden"
+                            className="pointer-events-none absolute inset-0 rounded-full border border-title max-lg:hidden"
                             initial={{ scale: 1, opacity: 0 }}
                             animate={{ scale: [1, 1.6], opacity: [0.7, 0] }}
                             transition={{ duration: 2.2, delay: 2.6, repeat: Infinity, repeatDelay: 0.6, ease: "easeOut" }}
@@ -249,14 +249,14 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
                         type="button"
                         onClick={toggle}
                         aria-label={`${playing ? messages.ui.pause : messages.ui.play} ${track.title}`}
-                        className={`${BUTTON_CLASS} lg:!size-12 lg:!bg-hero-rose lg:!text-[#ece8e8] lg:hover:scale-105 lg:hover:!bg-hero-rose/85 lg:transition-[background-color,scale]`}
+                        className={`${BUTTON_CLASS} lg:!size-12 lg:hover:scale-105 lg:transition-[background-color,scale]`}
                     >
                         <MorphIcon icon={playing ? Pause : Play} reducedMotion="user" size={18} strokeWidth={1} aria-hidden="true" />
                     </button>
                 </div>
                 <div className="min-w-0 flex-1">
-                    <p className="truncate font-serif text-lg leading-tight text-title lg:text-hero-rose">{track.title}</p>
-                    <p className="truncate text-[10px] uppercase tracking-[0.1em] text-title/75 lg:text-hero-rose/85">{track.project}</p>
+                    <p className="truncate font-serif text-lg leading-tight text-title">{track.title}</p>
+                    <p className="truncate text-[10px] uppercase tracking-[0.1em] text-title/75 lg:text-title">{track.project}</p>
                 </div>
                 <button
                     type="button"
