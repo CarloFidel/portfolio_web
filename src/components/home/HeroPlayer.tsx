@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MorphIcon } from "morphicons/react";
-import { ListMusic, Pause, Play } from "lucide"; // data, not components
+import { ListMusic, Pause, Play, X } from "lucide"; // data, not components
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { PROJECT_AUDIO } from "../../constants/assets.constants";
@@ -14,8 +14,9 @@ const PROJECTS = [
         project: "La culpa es de la salamandra",
         tracks: [
             { title: "La culpa es de la salamandra", src: CULPA.LA_CULPA_DE_LA_SALAMANDRA },
-            { title: "Monument view", src: CULPA.MONUMENTO },
-            { title: "Monument view 01", src: CULPA.MONUMENTO_01 },
+            { title: "Monument view", src: CULPA.MONUMENTO_VIEW },
+            { title: "Monument presence", src: CULPA.MONUMENTO_PRESENCE },
+            { title: "Monument", src: CULPA.MONUMENT },
             { title: "Niebla", src: CULPA.NIEBLA },
         ],
     },
@@ -43,7 +44,7 @@ const PROJECTS = [
 ];
 
 const TRACKS = PROJECTS.flatMap(({ project, tracks }) => tracks.map((track) => ({ ...track, project })));
-const FIRST_TRACK = TRACKS.findIndex((track) => track.src === CULPA.MONUMENTO);
+const FIRST_TRACK = TRACKS.findIndex((track) => track.src === CULPA.MONUMENTO_VIEW);
 
 // Vino, terracota, ocre, verde salvia, azul acero y violeta
 const TONES = ["90, 26, 46", "100, 46, 32", "102, 80, 38", "40, 76, 56", "34, 66, 98", "68, 48, 96"];
@@ -60,6 +61,9 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
     const reduceMotion = useReducedMotion();
     // Mientras nadie haya pulsado play, un anillo invita a hacerlo
     const [hasPlayed, setHasPlayed] = useState(false);
+    const listButtonRef = useRef<HTMLButtonElement>(null);
+    const listRef = useRef<HTMLDivElement>(null);
+
     const audioRef = useRef<HTMLAudioElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const contextRef = useRef<AudioContext | null>(null);
@@ -116,6 +120,24 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
         setTime(next);
     };
 
+    // Con la lista abierta, un clic fuera de ella (o Escape) la cierra
+    useEffect(() => {
+        if (!listOpen) return;
+        const onPointerDown = (event: PointerEvent) => {
+            const target = event.target as Node;
+            if (!listButtonRef.current?.contains(target) && !listRef.current?.contains(target)) setListOpen(false);
+        };
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setListOpen(false);
+        };
+        document.addEventListener("pointerdown", onPointerDown);
+        document.addEventListener("keydown", onKeyDown);
+        return () => {
+            document.removeEventListener("pointerdown", onPointerDown);
+            document.removeEventListener("keydown", onKeyDown);
+        };
+    }, [listOpen]);
+
     useEffect(() => {
         if (!autoPlay.current) return;
         autoPlay.current = false;
@@ -162,6 +184,7 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
                 volume = Math.sqrt(volume / samples.length);
             }
             const target = Math.min(volume * 2.4, 1);
+
             // Sube rápido y vuelve al reposo despacio
             amplitude += (target - amplitude) * (target > amplitude ? 0.045 : 0.02);
             phase += 0.012 + amplitude * 0.03;
@@ -249,44 +272,49 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
                         type="button"
                         onClick={toggle}
                         aria-label={`${playing ? messages.ui.pause : messages.ui.play} ${track.title}`}
-                        className={`${BUTTON_CLASS} lg:!size-12 lg:hover:scale-105 lg:transition-[background-color,scale]`}
+                        className={`${BUTTON_CLASS} lg:size-12! lg:hover:scale-105 lg:transition-[background-color,scale]`}
                     >
                         <MorphIcon icon={playing ? Pause : Play} reducedMotion="user" size={18} strokeWidth={1} aria-hidden="true" />
                     </button>
                 </div>
                 <div className="min-w-0 flex-1">
-                    <p className="truncate font-serif text-lg leading-tight text-title">{track.title}</p>
-                    <p className="truncate text-[10px] uppercase tracking-[0.1em] text-title/75 lg:text-title">{track.project}</p>
+                    <p className="truncate font-serif text-xl leading-tight text-title">{track.title}</p>
+                    <p className="truncate text-xs uppercase tracking-widest text-title/75 lg:text-title">{track.project}</p>
                 </div>
                 <button
                     type="button"
-                    onClick={() => setListOpen((open) => !open)}
+                    ref={listButtonRef}
+                        onClick={() => setListOpen((open) => !open)}
                     aria-expanded={listOpen}
                     aria-label={messages.ui.listView}
-                    className={`${BUTTON_CLASS} !size-7`}
+                    className={`${BUTTON_CLASS} size-7! transition-[background-color,color,rotate] duration-300 aria-expanded:rotate-90 aria-expanded:bg-title! aria-expanded:text-background!`}
                 >
-                    <MorphIcon icon={ListMusic} size={14} strokeWidth={1} aria-hidden="true" />
+                    <MorphIcon icon={listOpen ? X : ListMusic} reducedMotion="user" size={14} strokeWidth={1.} aria-hidden="true" />
                 </button>
             </div>
 
             <AnimatePresence>
                 {listOpen && (
                     <motion.div
-                        initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.97 }}
+                        ref={listRef}
+                    initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.97 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: reduceMotion ? 0 : 8, scale: reduceMotion ? 1 : 0.97 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="absolute right-0 top-full z-20 mt-2 w-56 max-h-[min(28svh,200px)] lg:top-auto lg:bottom-full lg:mb-2 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-xl bg-background/60 px-3 py-2 backdrop-blur-xl">
+                        className="absolute right-0 top-full z-20 mt-2 w-64 max-h-[min(36svh,270px)] lg:top-auto lg:bottom-full lg:mb-2 overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden rounded-xl bg-background/60 px-3 py-2 backdrop-blur-xl">
                         {PROJECTS.map(({ project, tracks }) => (
                             <div key={project} className="mb-2 last:mb-0">
-                                <p className="mb-0.5 text-[9px] uppercase tracking-[0.14em] text-title/40">{project}</p>
+                                <p className="mb-1 text-[10px] uppercase tracking-[0.14em] text-title/40">{project}</p>
                                 {tracks.map((item) => (
                                     <button
                                         key={item.src}
                                         type="button"
-                                        onClick={() => select(TRACKS.findIndex((other) => other.src === item.src))}
+                                        onClick={() => {
+                                        select(TRACKS.findIndex((other) => other.src === item.src));
+                                        setListOpen(false);
+                                    }}
                                         aria-current={item.src === track.src}
-                                        className="block w-full cursor-pointer py-px text-left font-serif text-sm text-title/60 transition-colors hover:text-title aria-[current=true]:italic aria-[current=true]:text-title"
+                                        className="block w-full cursor-pointer py-0.5 text-left font-serif text-base text-title/60 transition-colors hover:text-title aria-current=true:italic aria-current=true:text-title"
                                     >
                                         {item.title}
                                     </button>

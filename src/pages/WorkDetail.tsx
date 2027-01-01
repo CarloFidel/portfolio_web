@@ -29,7 +29,7 @@ export const WorkDetail = () => {
 
   if (!project) {
     return (
-      <section className="mx-auto min-h-[70vh] max-w-7xl md:max-w-none md:mx-0 md:w-full px-6 pb-24 pt-32 md:px-10 lg:px-[var(--desktop-gutter)]">
+      <section className="mx-auto min-h-[70vh] max-w-7xl md:max-w-none md:mx-0 md:w-full px-6 pb-24 pt-32 md:px-10 lg:px-(--desktop-gutter)">
         <Link to="/#work" className="inline-flex items-center gap-2 text-sm uppercase text-muted transition-colors hover:text-foreground">
           <MorphIcon icon={ArrowLeft} strokeWidth={1} size={16} /> {messages.ui.back}
         </Link>
@@ -82,10 +82,10 @@ export const WorkDetail = () => {
 
         </motion.div>
       </article>
-      <article className="w-full px-8 py-12 md:px-10 lg:px-[var(--desktop-gutter)]">
+      <article className="w-full px-8 py-12 md:px-10 lg:px-(--desktop-gutter)">
         <div className="mx-auto max-w-7xl md:max-w-none md:mx-0 md:w-full">
           <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-            <h1 className="font-serif text-4xl text-title md:text-7xl lg:text-[length:var(--desktop-heading-size)]">
+            <h1 className="font-serif text-4xl text-title md:text-7xl lg:text-(length:--desktop-heading-size)">
               {project.title}
             </h1>
             <div className="flex flex-col items-start">

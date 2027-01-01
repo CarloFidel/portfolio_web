@@ -18,12 +18,15 @@ const SAMPLE_TRACKS = [
   { title: "Katy", src: PROJECT_AUDIO.MUJERES_QUE_SUENAN.KATY },
   { title: "Un país", src: PROJECT_AUDIO.MUJERES_QUE_SUENAN.UN_PAIS },  
   { title: "La culpa es de la salamandra", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.LA_CULPA_DE_LA_SALAMANDRA },
-  { title: "Monument view", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.MONUMENTO },
-  { title: "Monument view 01", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.MONUMENTO_01 },
+  { title: "Monument view", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.MONUMENTO_VIEW },
+  { title: "Monument presence", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.MONUMENTO_PRESENCE },
+  { title: "Monument", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.MONUMENT },
   { title: "Niebla", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.NIEBLA },
+  { title: "At the end violence", src: PROJECT_AUDIO.NO_ES_NO.AT_THE_END_VIOLENCE },
+  { title: "Ending", src: PROJECT_AUDIO.NO_ES_NO.ENDING },
+  { title: "Intro", src: PROJECT_AUDIO.NO_ES_NO.INTRO },
 ];
 
-//
 
 const PROJECT = [
   {
@@ -77,19 +80,19 @@ const PROJECT = [
     alt: "Silhouette of a lone figure against an empty landscape",
     description: "A score for the documentary film 'La culpa es de la salamandra'",
     largeDescription: "La culpa es de la salamandra is a score for the documentary film 'La culpa es de la salamandra'. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery.",
-    tracks: [SAMPLE_TRACKS[13], SAMPLE_TRACKS[14], SAMPLE_TRACKS[15], SAMPLE_TRACKS[16]],
+    tracks: [SAMPLE_TRACKS[13], SAMPLE_TRACKS[14], SAMPLE_TRACKS[15], SAMPLE_TRACKS[16], SAMPLE_TRACKS[17]],
   },
   {
-    id: "fjord",
-    title: "Fjord",
-    year: "2022",
-    director: "TBA",
-    categories: "Original Score",
-    img: "https://images.unsplash.com/photo-1496619465405-721b2b66a868?w=600&h=900&fit=crop&auto=format",
-    alt: "Mountain shrouded in white clouds and mist",
-    description: "An atmospheric passage through mountains, clouds, and shifting mist.",
-    largeDescription: "Fjord moves through a landscape shaped by mountains, cloud, and shifting mist. The music follows those changing contours with broad, atmospheric passages that suggest both the scale of nature and the intimacy of moving through it.",
-    tracks: [SAMPLE_TRACKS[0]],
+    id: "no_es_no",
+    title: "No es no",
+    year: "2025",
+    director: "Ivette Ávila",
+    categories: "Original Score & Sound Design",
+    img: PROJECT_IMAGES.NO_ES_NO,
+    alt: "No es no poster",
+    description: "A score for the documentary film 'No es no' made from real statement of victims of male violence",
+    largeDescription: "No es no is a score for the documentary film 'No es no'. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery.",
+    tracks: [SAMPLE_TRACKS[18], SAMPLE_TRACKS[19], SAMPLE_TRACKS[20]],
   },
   {
     id: "skog",

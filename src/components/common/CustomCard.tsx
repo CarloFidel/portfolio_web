@@ -31,7 +31,5 @@ export const CustomCard = ({ id, title, url, description, type, size, border = f
                 <h3 className="font-serif text-2xl lg:text-xl light:text-white">{title}</h3>
                 {description && <p className="text-gray-500">{copy?.description ?? description}</p>}
             </div>
-
-            <span className="absolute right-4 top-4 text-xs uppercase tracking-widest text-foreground light:text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{messages.ui.details}</span>
         </Link>)
 }

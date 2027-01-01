@@ -19,9 +19,7 @@ export const HeroSection = () => {
     const reduceMotion = useReducedMotion()
     const themeContext = use(ThemeContext)
     const { theme } = themeContext
-    const heroImage = theme === 'dark'
-        ? MEDIA_PATHS.HERO_IMAGE_PHONE
-        : MEDIA_PATHS.HERO_IMAGE_PHONE_LIGHT
+    const heroImage = MEDIA_PATHS.HERO_IMAGE_PHONE_LIGHT
 
     // La última palabra del título ("silencio") va en cursiva, en cualquier idioma
     const lastSpace = messages.hero.title.lastIndexOf(' ')
@@ -39,7 +37,7 @@ export const HeroSection = () => {
     return (
         <section className='relative flex flex-col items-center pt-18 text-left lg:block lg:h-svh lg:min-h-[600px] lg:max-h-[900px] lg:p-0' id='home'>
             {/* En escritorio es la columna izquierda; en móvil sus hijos se ordenan alrededor de la foto */}
-            <div className='contents lg:absolute lg:top-[27%] lg:left-[var(--desktop-gutter)] lg:z-10 lg:flex lg:w-[min(28vw,400px)] lg:flex-col'>
+            <div className='contents lg:absolute lg:top-[27%] lg:left-[calc(var(--desktop-gutter)+1.5rem)] lg:z-10 lg:flex lg:w-[min(28vw,400px)] lg:flex-col'>
                 <motion.div
                     className='order-1 w-full px-4 lg:px-0'
                     variants={titleVariants}
@@ -51,7 +49,7 @@ export const HeroSection = () => {
                     </h1>
                 </motion.div>
                 <motion.div
-                    className='relative z-10 order-3 -mt-14 md:-mt-10 w-full max-w-sm px-4 lg:mt-6 lg:w-[min(26vw,340px)] lg:px-0'
+                    className='relative z-10 order-3 md:order-6 lg:order-4 -mt-14 md:mt-6 w-full max-w-sm px-4 lg:mt-6 lg:w-[min(26vw,340px)] lg:px-0'
                     // Misma animación que el título y el enlace
                     variants={titleVariants}
                     initial={reduceMotion ? false : "hidden"}
@@ -61,7 +59,7 @@ export const HeroSection = () => {
                 </motion.div>
                 {/* El enlace entra igual que el título */}
                 <motion.div
-                    className='order-4 mt-6 self-start max-lg:hidden'
+                    className='order-3 mt-6 self-start max-lg:hidden'
                     variants={titleVariants}
                     initial={reduceMotion ? false : "hidden"}
                     animate="visible"
@@ -79,7 +77,7 @@ export const HeroSection = () => {
                     initial="hidden"
                     animate="visible"
                     exit="exit"
-                    className='relative order-2 mt-3 aspect-4/3 max-h-[60svh] w-full overflow-hidden mask-t-from-85% mask-b-from-90% md:mask-b-from-70% lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:max-h-none'
+                    className='relative order-2 mt-3 aspect-4/3 max-h-[60svh] w-full overflow-hidden mask-t-from-80% mask-b-from-85% mask-l-from-85% mask-r-from-85% md:mask-b-from-70% lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:max-h-none'
                 >
                     <motion.div
                         aria-hidden="true"
@@ -93,7 +91,7 @@ export const HeroSection = () => {
             </AnimatePresence>
 
             <motion.div
-                className='order-4 mt-5 w-full px-4 lg:w-auto lg:px-0 lg:absolute lg:top-[46%] lg:right-[clamp(16px,3vw,48px)] lg:z-10 lg:mt-0'
+                className='order-4 mt-5 w-full px-4 lg:w-auto lg:px-0 lg:absolute lg:top-[46%] lg:right-[clamp(28px,4.2vw,72px)] lg:z-10 lg:mt-0'
                 initial={reduceMotion ? false : { opacity: 0, x: 18 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 1.5, ease: "easeOut" }}

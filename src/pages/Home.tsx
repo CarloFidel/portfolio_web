@@ -11,13 +11,13 @@ const Home = () => {
     <div className="mx-auto w-full max-w-360">
       <HeroSection />
       {/* <StatsSection /> */}
+      <SelectedWorksSection />
       <VideoSection
         section="orchestral"
         videoUrl={MEDIA_PATHS.VIDEO_BRATISLAVA}
         posterUrl={MEDIA_PATHS.POSTER_BRATISLAVA}
         workTitle="La culpa es de la salamandra"
       />
-      <SelectedWorksSection />
       <AboutSection />
       {/* <MiscellaneousSection /> */}
       <VideoSection

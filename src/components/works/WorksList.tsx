@@ -11,7 +11,17 @@ export const WorksList = () => {
     return (
         <ul className="project-detail">
             {LIST_PROJECTS.map((project) => (
-                <li key={project.id} className="border-b border-border py-8">
+                <li key={project.id} className="relative isolate overflow-hidden border-b border-border px-4 py-8">
+                    {/* El póster de fondo, muy difuminado: solo aporta una nota de color a cada fila */}
+                    {/* Solo a la derecha y fundido hacia la izquierda: el título y las pistas quedan sobre negro */}
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/2 overflow-hidden mask-y-from-60% mask-l-from-30% lg:w-2/5">
+                        <img
+                            src={project.img}
+                            alt=""
+                            loading="lazy"
+                            className="h-full w-full scale-105 object-cover opacity-20 blur-[3px]"
+                        />
+                    </div>
                     <div className="flex items-center gap-4">
                     <div>
                         <h2 className="font-serif text-2xl text-title md:text-3xl">{project.title}</h2>

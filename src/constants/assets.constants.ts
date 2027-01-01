@@ -1,4 +1,5 @@
 import heroImage from '../assets/hero_img.png'
+import aboutImage from '../assets/fotos_estudio/2312_carlo fidel_0121.jpg'
 import heroImagePhoneDark from '../assets/hero_img_phone.jpg'
 import heroImagePhoneLight from '../assets/hero_img_phone_light.jpg'
 import logoBgBlack from '../assets/logo-fondo-negro.png'
@@ -23,10 +24,15 @@ import daniela from '../assets/audio/mujeres_que_suenan/daniela.mp3'
 import esperanza from '../assets/audio/mujeres_que_suenan/esperanza.mp3'
 import katy from '../assets/audio/mujeres_que_suenan/katy.mp3'
 import unPais from '../assets/audio/mujeres_que_suenan/un_pais.mp3'
-import laCulpadeLaSalamandra from '../assets/audio/la_culpa/la_salamandra.mp3'
-import monumento from '../assets/audio/la_culpa/monument_view.mp3'
-import monumento01 from '../assets/audio/la_culpa/monument_view_01.mp3'
-import niebla from '../assets/audio/la_culpa/niebla.mp3'
+import laCulpadeLaSalamandra from '../assets/audio/la_culpa/salamandra.mp3'
+import monument from '../assets/audio/la_culpa/monument.mp3'
+import monumentoView from '../assets/audio/la_culpa/monument_view.mp3'
+import monumentoPresence from '../assets/audio/la_culpa/monument_presence.mp3'
+import niebla from '../assets/audio/la_culpa/fog.mp3'
+import posterNoEsNo from '../assets/project_images/no_es_no.jpeg'
+import atTheEndViolence from '../assets/audio/no_es_no/at_the_end_violence.mp3'
+import ending from '../assets/audio/no_es_no/ending.mp3'
+import intro from '../assets/audio/no_es_no/intro.mp3'
 
 
 
@@ -40,6 +46,7 @@ export const MEDIA_PATHS = {
     HERO_IMAGE_PHONE: heroImagePhoneDark,
     HERO_IMAGE_PHONE_LIGHT: heroImagePhoneLight,
 
+    ABOUT_IMAGE: aboutImage,
     FORM_IMAGE_WEB: heroImage,
     FORM_IMAGE_PHONE: heroImagePhoneLight,
 
@@ -61,13 +68,15 @@ export const PROJECT_IMAGES = {
     MUJERES_QUE_SUEÑAN: posterMujeresQueSueñan,
     DE_RAPTUS: posterDeRaptus,
     LA_CULPA_DE_LA_SALAMANDRA: posterLaCulpadeLaSalamandra,
+    NO_ES_NO: posterNoEsNo,
 }
 
 export const PROJECT_AUDIO = {
     LA_CULPA_DE_LA_SALAMANDRA: {
         LA_CULPA_DE_LA_SALAMANDRA: laCulpadeLaSalamandra,
-        MONUMENTO: monumento,
-        MONUMENTO_01: monumento01,
+        MONUMENT: monument,
+        MONUMENTO_VIEW: monumentoView,
+        MONUMENTO_PRESENCE: monumentoPresence,
         NIEBLA: niebla,
     },
     DE_RAPTUS: {
@@ -84,5 +93,10 @@ export const PROJECT_AUDIO = {
         ESPERANZA: esperanza,
         KATY: katy,
         UN_PAIS: unPais,
-    }
+    }, 
+    NO_ES_NO: {
+        AT_THE_END_VIOLENCE: atTheEndViolence,
+        ENDING: ending,
+        INTRO: intro,
+    },
 }
