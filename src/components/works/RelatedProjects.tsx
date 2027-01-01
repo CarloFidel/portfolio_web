@@ -14,7 +14,7 @@ export const RelatedProjects = ({ currentId }: { currentId: string }) => {
                     <div key={String(isCopy)} className={`flex ${isCopy ? "motion-reduce:hidden" : ""}`} aria-hidden={isCopy || undefined}>
                         {projects.map((project) => (
                             <div key={project.id} className="mr-6 w-[40vw] shrink-0 md:mr-10 md:w-[max(10rem,15vw)]">
-                                <CustomCard id={project.id} title={project.title} url={project.img} size="medium" type="vertical" tabIndex={isCopy ? -1 : undefined} />
+                                <CustomCard id={project.id} title={project.title} url={project.img} size="medium" type="vertical" tabIndex={isCopy ? -1 : undefined} posterOnly />
                             </div>
                         ))}
                     </div>

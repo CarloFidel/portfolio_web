@@ -60,6 +60,7 @@ const Works = () => {
                 url={project.img}
                 size="medium"
                 type="vertical"
+                posterOnly
               />
             </motion.li>
           ))}

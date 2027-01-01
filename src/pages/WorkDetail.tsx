@@ -76,6 +76,7 @@ export const WorkDetail = () => {
               size="medium"
               type="vertical"
               border
+              posterOnly
             />
             {project.videoUrl && <VideoModal title={project.title} videoUrl={project.videoUrl} posterUrl={project.videoPosterUrl ?? project.img} />}
           </motion.div>
