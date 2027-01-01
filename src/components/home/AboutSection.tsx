@@ -37,6 +37,12 @@ export const AboutSection = () => {
                         {messages.about.p1}
                     </motion.p>
 
+                    <motion.div {...reveal({ y: 30 }, 0.3)} className='border-y border-border py-6'>
+                        <p className='text-xs uppercase tracking-[0.25em] text-muted'>{messages.about.degreeLabel}</p>
+                        <h3 className='mt-3 font-serif text-4xl leading-tight text-title lg:text-5xl'>{messages.about.degreeTitle}</h3>
+                        <p className='mt-2 text-sm text-title/80 md:text-base'>{messages.about.degreeSchool}</p>
+                    </motion.div>
+
                     <motion.div {...reveal({ y: 30 }, 0.4)} className='grid gap-4 text-sm font-light leading-relaxed text-title/60 md:grid-cols-2 md:gap-8'>
                         <p>{messages.about.p2}</p>
                         <p>{messages.about.p3}</p>

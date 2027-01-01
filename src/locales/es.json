@@ -51,9 +51,12 @@
     "contactSubtitle": "Cuéntame tu proyecto."
   },
   "about": {
-    "p1": "Soy Carlo Fidel Taboada, compositor de cine cubano afincado en Barcelona. En 2023 me gradué en el máster de Film Scoring de la ESMUC (Escola Superior de Música de Catalunya).",
+    "p1": "Soy Carlo Fidel Taboada, compositor de cine cubano afincado en Barcelona.",
     "p2": "Nací en Matanzas y estudié guitarra clásica con María Victoria Oliver y piano con Elvira Santiago. Vengo también de la canción de autor: publiqué el disco «En los brazos del mundo» (Egrem, 2020) y he recibido el premio Lucas a artista novel (2020) y el primer premio del certamen Abril para Vivir, en Granada (2019).",
-    "p3": "Escribo música original para documentales, cortometrajes y videojuegos, entre lo acústico y lo electrónico, y cuando la historia lo pide me ocupo también del diseño sonoro."
+    "p3": "Escribo música original para documentales, cortometrajes y videojuegos, entre lo acústico y lo electrónico, y cuando la historia lo pide me ocupo también del diseño sonoro.",
+    "degreeLabel": "Formación · 2023",
+    "degreeTitle": "Máster en Film Scoring",
+    "degreeSchool": "ESMUC · Escola Superior de Música de Catalunya"
   },
   "video": {
     "scoring": {

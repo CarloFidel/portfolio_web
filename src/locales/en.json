@@ -51,9 +51,12 @@
     "contactSubtitle": "Tell me about your project."
   },
   "about": {
-    "p1": "I am Carlo Fidel Taboada, a Cuban film composer based in Barcelona. In 2023 I graduated from the Master’s in Film Scoring at ESMUC (Escola Superior de Música de Catalunya).",
+    "p1": "I am Carlo Fidel Taboada, a Cuban film composer based in Barcelona.",
     "p2": "Born in Matanzas, I studied classical guitar with María Victoria Oliver and piano with Elvira Santiago. I also come from songwriting: I released the album “En los brazos del mundo” (Egrem, 2020), and received the Lucas Award for New Artist (2020) and first prize at the Abril para Vivir competition in Granada (2019).",
-    "p3": "I write original music for documentaries, short films and video games, moving between acoustic and electronic writing, and take on the sound design too when the story asks for it."
+    "p3": "I write original music for documentaries, short films and video games, moving between acoustic and electronic writing, and take on the sound design too when the story asks for it.",
+    "degreeLabel": "Training · 2023",
+    "degreeTitle": "Master’s in Film Scoring",
+    "degreeSchool": "ESMUC · Escola Superior de Música de Catalunya"
   },
   "video": {
     "scoring": {
