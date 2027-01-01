@@ -118,7 +118,7 @@ const PROJECT = [
     id: "vine",
     title: "Vine",
     year: "2024",
-    director: "Martín Buz",
+    director: "Lluís Bogunyà",
     categories: "Original Score",
     img: PROJECT_IMAGES.VINE,
     alt: "Vine poster",
