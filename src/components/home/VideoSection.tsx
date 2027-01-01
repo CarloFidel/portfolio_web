@@ -20,7 +20,7 @@ export const VideoSection = ({ section, videoUrl, posterUrl, workTitle }: Props)
     const title = poster?.title
 
     return (
-        <section className={`w-full px-4 md:px-0 lg:px-(--desktop-gutter) ${section === "scoring" ? "mt-20 md:mt-28" : "mt-8"}`}>
+        <section id={section === "orchestral" ? "orchestra" : undefined} className={`scroll-mt-24 w-full px-4 md:px-0 lg:px-(--desktop-gutter) ${section === "scoring" ? "mt-20 md:mt-28" : "mt-8"}`}>
             <h2 className='font-serif text-3xl md:text-7xl lg:text-(length:--desktop-heading-size) text-title'>
                 {messages.video[section].title.toUpperCase()}
             </h2>
