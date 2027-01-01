@@ -1,6 +1,6 @@
 import type { Poster } from "../types/poster.interface";
 import berlinContest2024 from "../assets/project_images/berlin_contest_2024.webp";
-import { MEDIA_PATHS, PROJECT_AUDIO, PROJECT_IMAGES } from "./assets.constants";
+import { MEDIA_PATHS, PROJECT_AUDIO, PROJECT_IMAGES, PROJECT_VIDEOS } from "./assets.constants";
 
 // Grabaciones libres de Wikimedia Commons, provisionales hasta tener la música real
 const SAMPLE_TRACKS = [
@@ -16,7 +16,7 @@ const SAMPLE_TRACKS = [
   { title: "Daniela", src: PROJECT_AUDIO.MUJERES_QUE_SUENAN.DANIELA },
   { title: "Esperanza", src: PROJECT_AUDIO.MUJERES_QUE_SUENAN.ESPERANZA },
   { title: "Katy", src: PROJECT_AUDIO.MUJERES_QUE_SUENAN.KATY },
-  { title: "Un país", src: PROJECT_AUDIO.MUJERES_QUE_SUENAN.UN_PAIS },  
+  { title: "Un país", src: PROJECT_AUDIO.MUJERES_QUE_SUENAN.UN_PAIS },
   { title: "La culpa es de la salamandra", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.LA_CULPA_DE_LA_SALAMANDRA },
   { title: "Monument view", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.MONUMENTO_VIEW },
   { title: "Monument presence", src: PROJECT_AUDIO.LA_CULPA_DE_LA_SALAMANDRA.MONUMENTO_PRESENCE },
@@ -33,6 +33,7 @@ const SAMPLE_TRACKS = [
   { title: "Final part", src: PROJECT_AUDIO.VINE.FINAL },
   { title: "La playa", src: PROJECT_AUDIO.VINE.LA_PLAYA },
   { title: "Preludio", src: PROJECT_AUDIO.VINE.PRELUDIO },
+  { title: "Crimson Tale", src: PROJECT_AUDIO.CRIMSON.CRIMSON },
 ];
 
 
@@ -112,7 +113,7 @@ const PROJECT = [
     alt: "El mago de blanco poster",
     description: "A score for the shortfilm 'El mago de blancas'",
     largeDescription: "El mago de blancas is a score for the shortfilm 'El mago de blancas'. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery.",
-    tracks: [SAMPLE_TRACKS[21]],  
+    tracks: [SAMPLE_TRACKS[21]],
   },
   {
     id: "vine",
@@ -132,12 +133,39 @@ const PROJECT = [
     year: "2025",
     director: "TBA",
     categories: "Original Score & Sound Design",
-    img: "https://images.unsplash.com/photo-1715305278832-4e4a15d1a083?w=600&h=900&fit=crop&auto=format",
+    img: PROJECT_IMAGES.CELDA,
     alt: "Cela 237 poster",
     description: "A score for the documentary film 'Cela 237'",
-    largeDescription: "Cela 237 is a score for the documentary film 'Cela 237'. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery.",
-    tracks: [SAMPLE_TRACKS[1]],
+    largeDescription: "Cela 237 is a score for the short film 'Cela 237'. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery.",
+    videoUrl: PROJECT_VIDEOS.CELDA,
+    videoPosterUrl: PROJECT_IMAGES.CELDA,
   },
+  {
+    id: "westwood",
+    title: "Westwood contest",
+    year: "2025",
+    director: "Publicity",
+    categories: "Original Score",
+    img: PROJECT_IMAGES.WESTWOOD,
+    alt: "Westwood contest poster",
+    description: "A score for the short film 'Westwood contest'",
+    largeDescription: "Westwood contest is a score for the short film 'Westwood contest'. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery.",
+    videoUrl: PROJECT_VIDEOS.WESTWOOD,
+    videoPosterUrl: PROJECT_IMAGES.WESTWOOD_VIDEO,
+  },
+  {
+    id: "crimson",
+    title: "Crimson Tale",
+    year: "2025",
+    director: "Thruster Games Studios",
+    categories: "Original Score",
+    img: PROJECT_IMAGES.CRIMSON,
+    alt: "Crimson Tale poster",
+    description: "A score for the video game 'Crimson Tale'",
+    largeDescription: "Crimson Tale is a score for the video game 'Crimson Tale'. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery. The score is a mix of classical and electronic approaches, with a focus on creating a sense of adventure and mystery.",
+    tracks: [SAMPLE_TRACKS[29]],
+  }
+
 ] as const satisfies readonly Poster[];
 
 export type PosterTitle = (typeof PROJECT)[number]["title"];

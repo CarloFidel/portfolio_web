@@ -1,6 +1,5 @@
 import { useLanguage } from "../../contexts/language/LanguageContext"
 import useEmblaCarousel from 'embla-carousel-react'
-import { Link } from 'react-router'
 import { CustomCard } from '../common/CustomCard'
 import { SELECTED_WORKS } from '../../constants/data.constants'
 import { MorphIcon } from "morphicons/react";
@@ -22,15 +21,8 @@ export function EmblaCarousel() {
                     {
                         SELECTED_WORKS.map((film) => (
 
-                            <div key={film.id} className="group relative flex mr-12 flex-[0_0_55%] gap-12 border border-border rounded-2xl p-4 shrink-0 transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(120,120,130,0.15)]">
-                                <CustomCard id={film.id} title={film.title} url={film.img} description={film.description} size='large' type="vertical" />
-                                <div className="flex flex-col gap-4 items-center justify-center">
-                                    <h2 className="text-3xl lg:text-2xl font-serif tet-satrt w-full text-title">{film.title}</h2>
-                                    <p className="text-foreground max-w-2xs">{messages.projects[film.id]?.detail ?? film.largeDescription}</p>
-                                    <p className="text-left w-full">{messages.ui.directedBy} {film.director === "TBA" ? messages.ui.tba : film.director}</p>
-                                </div>
-                                {/* Enlace que cubre toda la tarjeta; el teclado usa el de la imagen, para no repetirlo */}
-                                <Link to={`/works/${film.id}`} className="absolute inset-0 z-10 rounded-2xl" tabIndex={-1} aria-hidden="true" />
+                            <div key={film.id} className="flex flex-[0_0_36%] shrink-0 justify-center px-3">
+                                <CustomCard id={film.id} title={film.title} url={film.img} size='large' type="vertical" />
                             </div>
 
                         ))

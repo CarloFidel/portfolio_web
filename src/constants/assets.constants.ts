@@ -43,6 +43,13 @@ import encuentro from '../assets/audio/vine/encuentro.mp3'
 import laPlaya from '../assets/audio/vine/la_playa.mp3'
 import preludio from '../assets/audio/vine/preludio.mp3'
 import final from '../assets/audio/vine/final.mp3'
+import posterCelda from '../assets/project_images/celda.png'
+import posterWestwood from '../assets/project_images/poster_westwood_vertical.jpg'
+import videoPosterWestwood from '../assets/project_images/poster_west_contest.png'
+import videoWestwood from '../assets/video/westwood_contest.mp4'
+import videoCelda from '../assets/video/celda.mp4'
+import ambience from '../assets/audio/crimson/ambience.mp3'
+import posterCrimson from '../assets/project_images/poster_crimson_vertical.jpg'
 
 
 
@@ -82,6 +89,10 @@ export const PROJECT_IMAGES = {
     NO_ES_NO: posterNoEsNo,
     EL_MAGO: posterElMago,
     VINE: posterVine,
+    CELDA: posterCelda,
+    WESTWOOD: posterWestwood,
+    WESTWOOD_VIDEO: videoPosterWestwood,
+    CRIMSON: posterCrimson,
 }
 
 export const PROJECT_AUDIO = {
@@ -124,4 +135,12 @@ export const PROJECT_AUDIO = {
         FINAL: final,
         LA_PLAYA: laPlaya,
     },
+    CRIMSON: {
+        CRIMSON: ambience,
+    },
+}
+
+export const PROJECT_VIDEOS = {
+    WESTWOOD: videoWestwood,
+    CELDA: videoCelda,
 }
