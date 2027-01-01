@@ -11,9 +11,9 @@ const { LA_CULPA_DE_LA_SALAMANDRA: CULPA, DE_RAPTUS: RAPTUS, MUJERES_QUE_SUENAN:
 
 const PROJECTS = [
     {
-        project: "La culpa es de la salamandra",
+        project: "La culpa fue de la salamandra",
         tracks: [
-            { title: "La culpa es de la salamandra", src: CULPA.LA_CULPA_DE_LA_SALAMANDRA },
+            { title: "La culpa fue de la salamandra", src: CULPA.LA_CULPA_DE_LA_SALAMANDRA },
             { title: "Monument view", src: CULPA.MONUMENTO_VIEW },
             { title: "Monument presence", src: CULPA.MONUMENTO_PRESENCE },
             { title: "Monument", src: CULPA.MONUMENT },
