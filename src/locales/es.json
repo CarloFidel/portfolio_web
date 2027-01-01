@@ -51,9 +51,9 @@
     "contactSubtitle": "Cuéntame tu proyecto."
   },
   "about": {
-    "p1": "Soy Erik Lindström, compositor de cine afincado en Estocolmo. Mi trabajo abarca texturas orquestales, de cámara y electrónicas, al servicio de la narrativa y la contención. Creo que la banda sonora más poderosa suele ser la que el público no percibe conscientemente.",
-    "p2": "Me formé en la Real Escuela Superior de Música de Estocolmo y después en Berklee College of Music. Durante los últimos nueve años he creado música para algunos de los directores más reconocidos de Escandinavia. Mis bandas sonoras se han presentado en Cannes, la Berlinale y Sundance.",
-    "p3": "Trabajo estrechamente con los directores desde el desarrollo inicial hasta la mezcla final, creando una identidad musical propia para cada proyecto."
+    "p1": "Soy Carlo Fidel Taboada, compositor de cine cubano afincado en Barcelona. En 2023 me gradué en el máster de Film Scoring de la ESMUC (Escola Superior de Música de Catalunya).",
+    "p2": "Nací en Matanzas y estudié guitarra clásica con María Victoria Oliver y piano con Elvira Santiago. Vengo también de la canción de autor: publiqué el disco «En los brazos del mundo» (Egrem, 2020) y he recibido el premio Lucas a artista novel (2020) y el primer premio del certamen Abril para Vivir, en Granada (2019).",
+    "p3": "Escribo música original para documentales, cortometrajes y videojuegos, entre lo acústico y lo electrónico, y cuando la historia lo pide me ocupo también del diseño sonoro."
   },
   "video": {
     "scoring": {
@@ -110,54 +110,54 @@
   },
   "projects": {
     "berlin_2024": {
-      "description": "Una partitura épica y aventurera para el cortometraje 'Trail of Light'.",
-      "detail": "Una partitura épica y aventurera para el cortometraje 'Trail of Light'. Combina elementos clásicos y modernos para crear una sensación de aventura y misterio.",
-      "alt": "Póster de Trail of Light"
+      "description": "Nueva banda sonora para el cortometraje 'Trail of Light'.",
+      "detail": "Rescore de 'Trail of Light' para el concurso internacional de música de cine de Berlín. Una partitura épica y aventurera que combina elementos clásicos y modernos.",
+      "alt": "Póster de Trail of light"
     },
     "mujeres-que-suenan": {
-      "description": "La música del documental 'Mujeres que sueñan un país'.",
-      "detail": "Banda sonora del documental 'Mujeres que sueñan un país'. Combina un enfoque clásico y electrónico, con las cuerdas como apoyo emocional y un uso mínimo de la percusión.",
+      "description": "Banda sonora del documental de Fernando Fraguela Fosado.",
+      "detail": "Tres activistas cubanas, en el centro de las protestas cívicas de los últimos años, cuentan sus historias de chantaje, exilio forzado y represión. La música combina lo clásico y lo electrónico, con las cuerdas como apoyo emocional y un uso mínimo de la percusión.",
       "alt": "Póster de Mujeres que sueñan un país"
     },
-    "hvila": {
-      "description": "Un camino tranquilo se abre bajo una bóveda de árboles oscuros y atentos.",
-      "detail": "Hvíla sigue un camino tranquilo bajo una bóveda de árboles oscuros. La música construye una sensación contenida de anticipación, equilibrando la amplitud del viaje con el peso oculto de lo que queda fuera de campo.",
-      "alt": "Camino dramático bordeado de árboles oscuros"
+    "de_raptus": {
+      "description": "Música y diseño sonoro para el documental de Ivette Ávila.",
+      "detail": "Un documental construido a partir de testimonios reales de víctimas de violencia machista, con música original y diseño sonoro.",
+      "alt": "Póster de De Raptus"
     },
-    "skuggi": {
-      "description": "Un viaje solitario por un bosque silencioso al anochecer.",
-      "detail": "Skuggi sigue a una figura solitaria por un bosque al anochecer, donde la luz menguante y las largas sombras vuelven el viaje hacia el interior. La partitura explora el espacio entre la incertidumbre y la calma.",
-      "alt": "Figura solitaria entre árboles al anochecer"
+    "la_culpa": {
+      "description": "Banda sonora del documental de Yary Guirado.",
+      "detail": "Música original para 'La culpa fue de la salamandra', un documental de Yary Guirado.",
+      "alt": "Póster de La culpa fue de la salamandra"
     },
-    "nacht": {
-      "description": "Un encuentro nocturno bajo la luz solitaria de una gasolinera.",
-      "detail": "Nacht captura la quietud de un encuentro nocturno bajo la luz de una gasolinera. Texturas escasas y armonías lejanas crean un instante suspendido en el que el aislamiento se vuelve íntimo.",
-      "alt": "Gasolinera iluminada de noche por una sola luz"
+    "no_es_no": {
+      "description": "Música y diseño sonoro para un proyecto audiovisual animado.",
+      "detail": "Proyecto audiovisual animado dirigido por Ivette Ávila, por un mundo sin violencia contra las mujeres y las niñas. Música original y diseño sonoro.",
+      "alt": "Póster de No es no"
     },
-    "stille": {
-      "description": "Una silueta solitaria suspendida en un paisaje vasto y silencioso.",
-      "detail": "Stille estudia la distancia, el silencio y la frágil presencia de una figura en un paisaje abierto. Su lenguaje orquestal crece lentamente y revela la emoción con contención.",
-      "alt": "Silueta solitaria frente a un paisaje vacío"
+    "el_mago": {
+      "description": "Banda sonora y texturas ambientales para un cortometraje.",
+      "detail": "Música y texturas ambientales para 'El mago de blanco', un cortometraje de Pau Rubio y Martina Nieto presentado por EMAV.",
+      "alt": "Póster de El mago de blanco"
     },
-    "fjord": {
-      "description": "Un recorrido atmosférico entre montañas, nubes y niebla cambiante.",
-      "detail": "Fjord recorre un paisaje de montañas, nubes y niebla. La música sigue sus contornos cambiantes con pasajes amplios y atmosféricos que sugieren la escala de la naturaleza y la intimidad de recorrerla.",
-      "alt": "Montaña envuelta en nubes blancas y niebla"
+    "vine": {
+      "description": "Banda sonora del cortometraje de Lluís Bogunyà.",
+      "detail": "Música original para 'Vine', un cortometraje escrito y dirigido por Lluís Bogunyà y protagonizado por Jaume Clapés.",
+      "alt": "Póster de Vine"
     },
-    "skog": {
-      "description": "Un paseo solitario entre las texturas profundas de un bosque nocturno.",
-      "detail": "Skog explora el ritmo de un viaje solitario por un bosque de noche. Texturas ambientales, pulsos sutiles y capas sonoras reflejan el movimiento entre ramas, sombras y claros.",
-      "alt": "Ciclista solitario en un bosque oscuro de noche"
+    "celda": {
+      "description": "Música y diseño sonoro para un cortometraje.",
+      "detail": "Música original y diseño sonoro para el cortometraje 'Celda 237'.",
+      "alt": "Póster de Celda 237"
     },
-    "drift": {
-      "description": "Un estudio de sombras, movimiento y atmósfera cinematográfica.",
-      "detail": "Drift es un estudio cinematográfico abstracto del movimiento y la sombra. Su música deja que fragmentos sonoros se reúnan, se separen y formen una atmósfera en constante movimiento.",
-      "alt": "Composición cinematográfica abstracta y oscura"
+    "westwood": {
+      "description": "Música original para el concurso Westwood.",
+      "detail": "Banda sonora original compuesta para el concurso Westwood de 2024.",
+      "alt": "Póster de Westwood contest"
     },
-    "echo": {
-      "description": "Una pieza de cámara íntima marcada por la memoria y los ecos.",
-      "detail": "Echo convierte la memoria en un lenguaje íntimo de cámara. Pequeños gestos y repeticiones evocan una habitación vacía, donde el pasado permanece en cada sonido que vuelve.",
-      "alt": "Cartel de cine de ambiente melancólico en una pared"
+    "crimson": {
+      "description": "Música para un videojuego de Thruster Games Studios.",
+      "detail": "Música original para 'Crimson Tale', un videojuego de Thruster Games Studios.",
+      "alt": "Póster de Crimson Tale"
     }
   },
   "misc": {

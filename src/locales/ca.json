@@ -51,9 +51,9 @@
     "contactSubtitle": "Explica'm el teu projecte."
   },
   "about": {
-    "p1": "Soc Erik Lindström, compositor de cinema establert a Estocolm. El meu treball abasta textures orquestrals, de cambra i electròniques, al servei de la narrativa i la contenció. Crec que la banda sonora més poderosa sovint és la que el públic no percep conscientment.",
-    "p2": "Em vaig formar a l’Escola Superior Reial de Música d’Estocolm i després al Berklee College of Music. Durant els darrers nou anys he creat música per a alguns dels directors més reconeguts d’Escandinàvia. Les meves bandes sonores s’han presentat a Canes, la Berlinale i Sundance.",
-    "p3": "Treballo estretament amb els directors des del desenvolupament inicial fins a la mescla final, creant una identitat musical pròpia per a cada projecte."
+    "p1": "Soc en Carlo Fidel Taboada, compositor de cinema cubà establert a Barcelona. El 2023 em vaig graduar al màster de Film Scoring de l’ESMUC (Escola Superior de Música de Catalunya).",
+    "p2": "Vaig néixer a Matanzas i vaig estudiar guitarra clàssica amb María Victoria Oliver i piano amb Elvira Santiago. Vinc també de la cançó d’autor: he publicat el disc «En los brazos del mundo» (Egrem, 2020) i he rebut el premi Lucas a artista novell (2020) i el primer premi del certamen Abril para Vivir, a Granada (2019).",
+    "p3": "Escric música original per a documentals, curtmetratges i videojocs, entre l’acústic i l’electrònic, i quan la història ho demana m’ocupo també del disseny sonor."
   },
   "video": {
     "scoring": {
@@ -110,54 +110,54 @@
   },
   "projects": {
     "berlin_2024": {
-      "description": "Una partitura èpica i aventurera per al curtmetratge 'Trail of Light'.",
-      "detail": "Una partitura èpica i aventurera per al curtmetratge 'Trail of Light'. Combina elements clàssics i moderns per crear una sensació d'aventura i misteri.",
-      "alt": "Pòster de Trail of Light"
+      "description": "Nova banda sonora per al curtmetratge 'Trail of Light'.",
+      "detail": "Rescore de 'Trail of Light' per al concurs internacional de música de cinema de Berlín. Una partitura èpica i aventurera que combina elements clàssics i moderns.",
+      "alt": "Pòster de Trail of light"
     },
     "mujeres-que-suenan": {
-      "description": "La música del documental 'Mujeres que sueñan un país'.",
-      "detail": "Banda sonora del documental 'Mujeres que sueñan un país'. Combina un enfocament clàssic i electrònic, amb les cordes com a suport emocional i un ús mínim de la percussió.",
+      "description": "Banda sonora del documental de Fernando Fraguela Fosado.",
+      "detail": "Tres activistes cubanes, al centre de les protestes cíviques dels darrers anys, expliquen les seves històries de xantatge, exili forçat i repressió. La música combina el clàssic i l’electrònic, amb les cordes com a suport emocional i un ús mínim de la percussió.",
       "alt": "Pòster de Mujeres que sueñan un país"
     },
-    "hvila": {
-      "description": "Un camí tranquil s’obre sota una volta d’arbres foscos i atents.",
-      "detail": "Hvíla segueix un camí tranquil sota una volta d’arbres foscos. La música crea una anticipació continguda, equilibrant l’amplitud del viatge amb el pes ocult del que queda fora de camp.",
-      "alt": "Camí dramàtic vorejat d’arbres foscos"
+    "de_raptus": {
+      "description": "Música i disseny sonor per al documental d’Ivette Ávila.",
+      "detail": "Un documental construït a partir de testimonis reals de víctimes de violència masclista, amb música original i disseny sonor.",
+      "alt": "Pòster de De Raptus"
     },
-    "skuggi": {
-      "description": "Un viatge solitari per un bosc silenciós al capvespre.",
-      "detail": "Skuggi segueix una figura solitària per un bosc al capvespre, on la llum minvant i les ombres allargades porten el viatge cap a l’interior. La partitura explora l’espai entre la incertesa i la calma.",
-      "alt": "Figura solitària entre arbres al capvespre"
+    "la_culpa": {
+      "description": "Banda sonora del documental de Yary Guirado.",
+      "detail": "Música original per a 'La culpa fue de la salamandra', un documental de Yary Guirado.",
+      "alt": "Pòster de La culpa fue de la salamandra"
     },
-    "nacht": {
-      "description": "Una trobada nocturna sota la llum solitària d’una benzinera.",
-      "detail": "Nacht captura la quietud d’una trobada nocturna sota la llum d’una benzinera. Textures escasses i harmonies llunyanes creen un instant suspès en què l’aïllament es torna íntim.",
-      "alt": "Benzinera il·luminada de nit per una sola llum"
+    "no_es_no": {
+      "description": "Música i disseny sonor per a un projecte audiovisual animat.",
+      "detail": "Projecte audiovisual animat dirigit per Ivette Ávila, per un món sense violència contra les dones i les nenes. Música original i disseny sonor.",
+      "alt": "Pòster de No es no"
     },
-    "stille": {
-      "description": "Una silueta solitària suspesa en un paisatge vast i silenciós.",
-      "detail": "Stille estudia la distància, el silenci i la presència fràgil d’una figura en un paisatge obert. El llenguatge orquestral creix lentament i revela l’emoció amb contenció.",
-      "alt": "Silueta solitària davant d’un paisatge buit"
+    "el_mago": {
+      "description": "Banda sonora i textures ambientals per a un curtmetratge.",
+      "detail": "Música i textures ambientals per a 'El mago de blanco', un curtmetratge de Pau Rubio i Martina Nieto presentat per EMAV.",
+      "alt": "Pòster de El mago de blanco"
     },
-    "fjord": {
-      "description": "Un recorregut atmosfèric entre muntanyes, núvols i boira canviant.",
-      "detail": "Fjord recorre un paisatge de muntanyes, núvols i boira. La música en segueix els contorns canviants amb passatges amplis i atmosfèrics que suggereixen l’escala de la natura i la intimitat de recórrer-la.",
-      "alt": "Muntanya envoltada de núvols blancs i boira"
+    "vine": {
+      "description": "Banda sonora del curtmetratge de Lluís Bogunyà.",
+      "detail": "Música original per a 'Vine', un curtmetratge escrit i dirigit per Lluís Bogunyà i protagonitzat per Jaume Clapés.",
+      "alt": "Pòster de Vine"
     },
-    "skog": {
-      "description": "Un passeig solitari per les textures profundes d’un bosc nocturn.",
-      "detail": "Skog explora el ritme d’un viatge solitari per un bosc de nit. Textures ambientals, polsos subtils i capes sonores reflecteixen el moviment entre branques, ombres i clarianes.",
-      "alt": "Ciclista solitari en un bosc fosc de nit"
+    "celda": {
+      "description": "Música i disseny sonor per a un curtmetratge.",
+      "detail": "Música original i disseny sonor per al curtmetratge 'Celda 237'.",
+      "alt": "Pòster de Celda 237"
     },
-    "drift": {
-      "description": "Un estudi d’ombres, moviment i atmosfera cinematogràfica.",
-      "detail": "Drift és un estudi cinematogràfic abstracte del moviment i l’ombra. La música deixa que fragments sonors s’apleguin, se separin i formin una atmosfera en moviment constant.",
-      "alt": "Composició cinematogràfica abstracta i fosca"
+    "westwood": {
+      "description": "Música original per al concurs Westwood.",
+      "detail": "Banda sonora original composta per al concurs Westwood del 2024.",
+      "alt": "Pòster de Westwood contest"
     },
-    "echo": {
-      "description": "Una peça de cambra íntima marcada per la memòria i els ecos.",
-      "detail": "Echo converteix la memòria en un llenguatge íntim de cambra. Petits gestos i repeticions evoquen una habitació buida, on el passat roman en cada so que torna.",
-      "alt": "Cartell de cinema d’ambient malenconiós en una paret"
+    "crimson": {
+      "description": "Música per a un videojoc de Thruster Games Studios.",
+      "detail": "Música original per a 'Crimson Tale', un videojoc de Thruster Games Studios.",
+      "alt": "Pòster de Crimson Tale"
     }
   },
   "misc": {
