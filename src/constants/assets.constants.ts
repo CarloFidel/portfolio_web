@@ -29,10 +29,21 @@ import monument from '../assets/audio/la_culpa/monument.mp3'
 import monumentoView from '../assets/audio/la_culpa/monument_view.mp3'
 import monumentoPresence from '../assets/audio/la_culpa/monument_presence.mp3'
 import niebla from '../assets/audio/la_culpa/fog.mp3'
-import posterNoEsNo from '../assets/project_images/no_es_no.jpeg'
+import posterNoEsNo from '../assets/project_images/poster_no_es_no.jpeg'
 import atTheEndViolence from '../assets/audio/no_es_no/at_the_end_violence.mp3'
 import ending from '../assets/audio/no_es_no/ending.mp3'
-import intro from '../assets/audio/no_es_no/intro.mp3'
+import intro from '../assets/audio/no_es_no/Intro.mp3'
+import aDangerousGame from '../assets/audio/el_mago/a_dangerous-game.mp3'
+import posterElMago from '../assets/project_images/poster_el_mago.jpg'
+import posterVine from '../assets/project_images/poster_vine.jpg'
+import aflorando from '../assets/audio/vine/aflora.mp3'
+import descontrol from '../assets/audio/vine/descontrol.mp3'
+import elBanio from '../assets/audio/vine/el_baño.mp3'
+import encuentro from '../assets/audio/vine/encuentro.mp3'
+import laPlaya from '../assets/audio/vine/la_playa.mp3'
+import preludio from '../assets/audio/vine/preludio.mp3'
+import final from '../assets/audio/vine/final.mp3'
+
 
 
 
@@ -69,6 +80,8 @@ export const PROJECT_IMAGES = {
     DE_RAPTUS: posterDeRaptus,
     LA_CULPA_DE_LA_SALAMANDRA: posterLaCulpadeLaSalamandra,
     NO_ES_NO: posterNoEsNo,
+    EL_MAGO: posterElMago,
+    VINE: posterVine,
 }
 
 export const PROJECT_AUDIO = {
@@ -98,5 +111,17 @@ export const PROJECT_AUDIO = {
         AT_THE_END_VIOLENCE: atTheEndViolence,
         ENDING: ending,
         INTRO: intro,
+    },
+    EL_MAGO: {
+        A_DANGEROUS_GAME: aDangerousGame,
+    },
+    VINE: {
+        PRELUDIO: preludio,
+        AFLORA_EL_DESEO: aflorando,
+        DESCONTROL: descontrol,
+        EL_BAÑO: elBanio,
+        ENCUENTRO: encuentro,
+        FINAL: final,
+        LA_PLAYA: laPlaya,
     },
 }
