@@ -1,10 +1,12 @@
 # Carlo Fidel Taboada — Film Score Portfolio
 
+**Live:** https://portfolio-web-pi-swart.vercel.app
+
 A website showcasing Carlo Fidel Taboada's music for film: original scores, orchestral sessions and audiovisual projects, with a contact form for new collaborations.
 
 ## Screenshots
 
-The projects shown use placeholder content.
+These screenshots are from an earlier version with placeholder content; the live site looks different.
 
 ![Home page](docs/screenshots/home.jpg)
 
@@ -22,10 +24,13 @@ The projects shown use placeholder content.
 
 ## Features
 
-- **Home page** with an introduction, score and orchestral session videos, selected works, biography and contact.
+- **Home page** with a hero and music player, selected works, the Bratislava orchestral session, biography, a scoring video and contact.
+- **Hero player** with a track list and a line that moves with the music. On mobile and tablet only the play and list buttons show, over the photo.
+- **Dossier** in PDF, downloaded from the menu.
+- **SEO:** title, description, share image, structured data, `robots.txt`, sitemap and one HTML file per page.
 - **Project gallery** (`/works`) and a **detail page for each project** (`/works/:projectId`), with a dedicated desktop layout.
 - **Three languages:** English, Spanish and Catalan. The site uses the saved language or the browser's, and falls back to English.
-- **Light and dark themes** (dark by default).
+- **Dark theme.** A light theme exists in the code but its switch is hidden.
 - **Contact form** for feature films, short films, documentaries and video games, delivered by email through Brevo.
 
 ## Tech stack
@@ -71,7 +76,7 @@ Locally, [`vite/contactFormPlugin.ts`](vite/contactFormPlugin.ts) serves `/api/c
 
 ```
 api/          Contact function (Vercel)
-public/       Icons
+public/       Favicons, share image, robots.txt, audio and dossier.pdf
 src/
   assets/     Photos, images and videos
   components/ Components (common, home, ui, works)
@@ -82,16 +87,20 @@ src/
   pages/      Home, gallery and project detail
   schema/     Form validation
   service/    Contact API client
-vite/         Contact endpoint for local development
+vite/         Local contact endpoint and SEO page generator
 ```
 
 ## Updating the content
 
 ### Adding a score
 
-1. Add the project to `POSTER_ENTRIES` in [`src/constants/data.constants.ts`](src/constants/data.constants.ts), following the [`Poster`](src/types/poster.interface.ts) type. The `id` is used in the project's URL.
+1. Add the project to `PROJECT` in [`src/constants/data.constants.ts`](src/constants/data.constants.ts), following the [`Poster`](src/types/poster.interface.ts) type. The `id` is used in the project's URL.
 2. Add its copy (`description`, `detail` and `alt`) under `projects.<id>` in `en.json`, `es.json` and `ca.json`.
 3. To show it in the selected works, add `featured: true` to the project.
+
+The build takes each project page's search title and description from `en.json` (`alt` without the word "poster", and `detail`), and lists the page in the sitemap.
+
+Titles, years and directors follow the film posters.
 
 ### Editing copy
 
@@ -101,6 +110,26 @@ Interface text, the biography and video captions live in [`src/locales/`](src/lo
 
 Put the files in `src/assets/` and register them in [`src/constants/assets.constants.ts`](src/constants/assets.constants.ts).
 
+### Dossier
+
+The menu downloads [`public/dossier.pdf`](public/dossier.pdf); replace that file to update it. Page 6 links to `/#orchestra`, the orchestral video on the home page. [`dossier/`](dossier/) holds a copy that the site does not use.
+
+## SEO and domain
+
+[`vite/seoPlugin.ts`](vite/seoPlugin.ts) writes the per-page HTML and `sitemap.xml` at build time. The public address is written out in `index.html`, `public/robots.txt`, `vite/seoPlugin.ts` and the dossier links: change all of them when moving to another domain.
+
 ## Deployment
 
-The project is set up for Vercel: the site is built with `npm run build` and [`api/contact.ts`](api/contact.ts) runs as a serverless function. Set the three environment variables in the Vercel project settings.
+Every push to `main` deploys to both hosts.
+
+| Host | Notes |
+| --- | --- |
+| Vercel | Main site. [`api/contact.ts`](api/contact.ts) runs as a serverless function; set the three environment variables in the project settings. [`vercel.json`](vercel.json) sends unknown routes to `index.html`. |
+| Cloudflare Workers | Builds from the same repository. **The contact form does not work there:** `api/contact.ts` is a Vercel function. |
+
+Cloudflare rejects any file over 25 MiB, so keep videos and audio below that.
+
+## Known issues
+
+- The "Songs" menu link points to `/songs`, which has no page yet.
+- The social icons in the footer have no links.
