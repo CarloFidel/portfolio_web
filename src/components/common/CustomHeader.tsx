@@ -70,7 +70,7 @@ export const CustomHeader = () => {
       exit="exit"
 
     >
-      <div className="mx-auto w-full max-w-360 px-6 md:px-10 lg:px-[var(--desktop-gutter)] h-16 flex items-center justify-between">
+      <div className="w-full px-6 md:px-10 lg:px-[var(--desktop-gutter)] h-16 flex items-center justify-between">
         <a
           href="/"
           className="flex items-center font-serif text-title leading-0.5 tracking-tight"

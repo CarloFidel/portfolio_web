@@ -27,7 +27,7 @@ export const VideoSection = ({ section, videoUrl, posterUrl, workTitle }: Props)
             <p className="mt-1 text-xs text-muted md:text-sm">
                 {messages.video[section].subtitle}
             </p>
-            <figure className="relative w-full mt-2 flex flex-col justify-center">
+            <figure className="relative w-full mt-2 mx-auto flex flex-col justify-center lg:max-w-[calc(80svh*16/9)]">
                 <VideoPlayer videoUrl={videoUrl} posterUrl={posterUrl} />
                 <figcaption className="mt-3 text-sm text-muted w-full text-center">
                     {section === "scoring" && messages.video.scoring.caption}

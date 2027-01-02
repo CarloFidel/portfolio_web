@@ -4,7 +4,7 @@ import { IoLogoInstagram, IoLogoYoutube } from "react-icons/io"
 export const CustomFooter = () => {
     const { messages } = useLanguage()
     return (
-        <footer className=" flex justify-between border-t border-border px-6 md:px-10 mx-auto w-full max-w-360 lg:px-[var(--desktop-gutter)] py-8" >
+        <footer className=" flex justify-between border-t border-border px-6 md:px-10 w-full lg:px-[var(--desktop-gutter)] py-8" >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <p className="text-xs font-light text-muted">
                     © {new Date().getFullYear()} Carlo Fidel. {messages.footer.rights}

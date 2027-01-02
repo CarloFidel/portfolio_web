@@ -8,7 +8,7 @@ import { MEDIA_PATHS } from "../constants/assets.constants";
 
 const Home = () => {
   return (
-    <div className="mx-auto w-full max-w-360">
+    <div className="w-full">
       <HeroSection />
       {/* <StatsSection /> */}
       <SelectedWorksSection />
