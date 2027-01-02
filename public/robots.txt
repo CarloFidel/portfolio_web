@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-web-pi-swart.vercel.app/sitemap.xml

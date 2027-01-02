@@ -3,6 +3,7 @@ import { CustomHeader } from "../components/common/CustomHeader";
 import { CustomFooter } from "../components/common/CustomFooter";
 import { use, useEffect, useRef } from "react";
 import { ThemeContext } from "../contexts/theme/Theme.context";
+import { POSTERS } from "../constants/data.constants";
 
 const RootLayout = () => {
 
@@ -13,6 +14,14 @@ const RootLayout = () => {
       ? window.location.href
       : null
   );
+
+  // Título de la pestaña según la página; el mismo formato que genera vite/seoPlugin.ts
+  useEffect(() => {
+    const path = location.pathname.replace(/\/$/, "");
+    const project = POSTERS.find((poster) => path === `/works/${poster.id}`);
+    const page = project?.title ?? (path === "/works" ? "Works" : null);
+    document.title = page ? `${page} — Carlo Fidel` : "Carlo Fidel — Film composer in Barcelona";
+  }, [location.pathname]);
 
   useEffect(() => {
     if (reloadUrl.current === window.location.href) {
