@@ -28,7 +28,7 @@ export const SelectedWorksSection = () => {
           <CustomCard key={index} id={work.id} title={work.title} url={work.img} size="medium" type="vertical" />
         ))}
       </div>
-      <div className="hidden lg:block w-full lg:max-w-none">
+      <div className="hidden lg:block self-stretch lg:-mx-(--desktop-gutter)">
         <EmblaCarousel />
       </div>
     </section>

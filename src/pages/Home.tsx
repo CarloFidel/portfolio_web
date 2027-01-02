@@ -12,21 +12,23 @@ const Home = () => {
       <HeroSection />
       {/* <StatsSection /> */}
       <SelectedWorksSection />
-      <VideoSection
-        section="orchestral"
-        videoUrl={MEDIA_PATHS.VIDEO_BRATISLAVA}
-        posterUrl={MEDIA_PATHS.POSTER_BRATISLAVA}
-        workTitle="La culpa fue de la salamandra"
-      />
-      <AboutSection />
-      {/* <MiscellaneousSection /> */}
-      <VideoSection
-        section="scoring"
-        videoUrl={MEDIA_PATHS.VIDEO_LANDING}
-        posterUrl={MEDIA_PATHS.POSTER_LANDING}
-        workTitle="Trail of light"
-      />
-      <FormSection />
+      <div className="mx-auto w-full max-w-440">
+        <VideoSection
+          section="orchestral"
+          videoUrl={MEDIA_PATHS.VIDEO_BRATISLAVA}
+          posterUrl={MEDIA_PATHS.POSTER_BRATISLAVA}
+          workTitle="La culpa fue de la salamandra"
+        />
+        <AboutSection />
+        {/* <MiscellaneousSection /> */}
+        <VideoSection
+          section="scoring"
+          videoUrl={MEDIA_PATHS.VIDEO_LANDING}
+          posterUrl={MEDIA_PATHS.POSTER_LANDING}
+          workTitle="Trail of light"
+        />
+        <FormSection />
+      </div>
     </div>
 
   );

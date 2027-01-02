@@ -17,14 +17,14 @@ export function EmblaCarousel() {
 
     return (
         <div className="flex flex-col embla items-center lg:w-full" >
-            <div className="overflow-hidden lg:w-full" ref={emblaRef}>
+            <div className="overflow-hidden lg:w-full mask-x-from-85%" ref={emblaRef}>
                 <div className="flex touch-pan-y pich-zoom py-8">
                     {
                         SELECTED_WORKS.map((film) => (
 
                             <div key={film.id} className="group relative flex mr-12 flex-[0_0_55%] gap-12 border border-border rounded-2xl p-4 shrink-0 transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(120,120,130,0.15)]">
                                 <CustomCard id={film.id} title={film.title} url={film.img} size='large' type="vertical" posterOnly />
-                                <div className="flex flex-col gap-4 items-center justify-center">
+                                <div className="flex flex-col gap-4 items-start justify-center">
                                     <h2 className="text-3xl lg:text-2xl font-serif tet-satrt w-full text-title">{film.title}</h2>
                                     <p className="text-foreground max-w-2xs">{messages.projects[film.id]?.detail ?? film.largeDescription}</p>
                                     <p className="text-left w-full">{messages.ui.directedBy} {film.director === "TBA" ? messages.ui.tba : film.director}</p>
