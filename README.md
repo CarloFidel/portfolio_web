@@ -6,8 +6,6 @@ A website showcasing Carlo Fidel Taboada's music for film: original scores, orch
 
 ## Screenshots
 
-These screenshots are from an earlier version with placeholder content; the live site looks different.
-
 ![Home page](docs/screenshots/home.jpg)
 
 | Selected works | Project gallery |
