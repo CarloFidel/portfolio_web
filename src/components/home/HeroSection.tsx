@@ -24,7 +24,7 @@ export const HeroSection = () => {
     // La última palabra del título ("silencio") va en cursiva, en cualquier idioma
     const lastSpace = messages.hero.title.lastIndexOf(' ')
 
-    // En móvil el título entra desde arriba; en el resto, desde la izquierda
+    // El título entra desde arriba; en móvil, con más recorrido
     const isMobile = window.matchMedia('(max-width: 767px)').matches
     const titleVariants = isMobile
         ? {
@@ -44,12 +44,12 @@ export const HeroSection = () => {
                     initial={reduceMotion ? false : "hidden"}
                     animate="visible"
                 >
-                    <h1 className='font-serif text-5xl leading-none text-title md:text-7xl lg:text-[clamp(2.5rem,4vw,3.5rem)]'>
+                    <h1 className='font-serif text-5xl leading-none text-title max-lg:text-center md:text-7xl lg:text-[clamp(2.5rem,4vw,3.5rem)]'>
                         {messages.hero.title.slice(0, lastSpace)} <em>{messages.hero.title.slice(lastSpace + 1)}</em>
                     </h1>
                 </motion.div>
                 <motion.div
-                    className='relative z-10 order-3 md:order-6 lg:order-4 -mt-14 md:mt-6 w-full max-w-sm px-4 lg:mt-6 lg:w-[min(26vw,340px)] lg:px-0'
+                    className='relative z-10 order-3 lg:order-4 -mt-14 w-full max-lg:max-w-none lg:max-w-sm px-4 lg:mt-6 lg:w-[min(26vw,340px)] lg:px-0'
                     // Misma animación que el título y el enlace
                     variants={titleVariants}
                     initial={reduceMotion ? false : "hidden"}
@@ -92,26 +92,16 @@ export const HeroSection = () => {
 
             <motion.div
                 className='order-4 mt-5 w-full px-4 lg:w-auto lg:px-0 lg:absolute lg:top-[46%] lg:right-[clamp(28px,4.2vw,72px)] lg:z-10 lg:mt-0'
-                initial={reduceMotion ? false : { opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 1.5, ease: "easeOut" }}
             >
-                <p className='max-md:hidden font-serif text-2xl leading-none text-foreground lg:text-[clamp(2.5rem,4vw,3.5rem)] lg:text-hero-rose'>
+                <p className='max-lg:hidden font-serif text-2xl leading-none text-foreground lg:text-[clamp(2.5rem,4vw,3.5rem)] lg:text-hero-rose'>
                     {messages.hero.secondLead}<em className='block'>{messages.hero.secondEmphasis}</em>
                 </p>
                 <Link to={PATHS.CONTACT} className={`${LINK_CLASS} mt-7 text-[#1b080d] max-lg:hidden`}>
                     {messages.nav.contact}
                 </Link>
-            </motion.div>
-
-            <motion.div
-                className='order-5 mt-6 max-md:hidden flex flex-wrap justify-start gap-5 px-4 text-title lg:hidden'
-                variants={titleVariants}
-                initial={reduceMotion ? false : "hidden"}
-                animate="visible"
-            >
-                <Link to={PATHS.WORKS_PAGE} className={LINK_CLASS}>{messages.sections.viewAll}</Link>
-                <Link to={PATHS.CONTACT} className={LINK_CLASS}>{messages.nav.contact}</Link>
             </motion.div>
 
             {/* La línea que separa la hero de la siguiente sección; la dibuja el reproductor */}

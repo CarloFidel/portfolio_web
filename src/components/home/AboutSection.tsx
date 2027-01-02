@@ -5,10 +5,10 @@ import { useLanguage } from "../../contexts/language/LanguageContext";
 export const AboutSection = () => {
     const { messages } = useLanguage();
     const reduceMotion = useReducedMotion();
-    // Cada bloque aparece al llegar a él, desde un lado distinto
-    const reveal = (from: { x?: number; y?: number }, delay = 0) => ({
+    // Cada bloque aparece al llegar a él, subiendo desde abajo
+    const reveal = (from: { y: number }, delay = 0) => ({
         initial: reduceMotion ? false : { opacity: 0, ...from },
-        whileInView: { opacity: 1, x: 0, y: 0 },
+        whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, amount: 0.3 },
         transition: { duration: 1.2, delay, ease: "easeOut" as const },
     });
@@ -25,11 +25,11 @@ export const AboutSection = () => {
             {/* La foto a la derecha, fundida con el fondo hacia el texto */}
             <div className='grid w-full gap-8 lg:grid-cols-[1fr_minmax(0,35rem)] lg:items-center lg:gap-12'>
                 <motion.img
-                    {...reveal({ x: 30 })}
+                    {...reveal({ y: 30 })}
                     src={MEDIA_PATHS.ABOUT_IMAGE}
                     alt="Carlo Fidel"
                     loading="lazy"
-                    className='w-full max-w-md justify-self-center aspect-3/4 object-cover object-center lg:order-2 lg:max-w-none lg:justify-self-end lg:[mask-image:linear-gradient(to_right,transparent_3%,rgb(0_0_0/0.06)_15%,rgb(0_0_0/0.22)_30%,rgb(0_0_0/0.5)_50%,rgb(0_0_0/0.8)_70%,black_86%,rgb(0_0_0/0.7)_94%,transparent_100%),linear-gradient(to_bottom,transparent,rgb(0_0_0/0.7)_5%,black_12%,black_86%,rgb(0_0_0/0.7)_94%,transparent)] lg:[mask-composite:intersect] lg:[clip-path:inset(0_0_0_4px)]'
+                    className='w-full max-w-md justify-self-center aspect-3/4 object-cover object-center max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_18%,black_80%,transparent),linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] max-lg:[mask-composite:intersect] lg:order-2 lg:max-w-none lg:justify-self-end lg:[mask-image:linear-gradient(to_right,transparent_3%,rgb(0_0_0/0.06)_15%,rgb(0_0_0/0.22)_30%,rgb(0_0_0/0.5)_50%,rgb(0_0_0/0.8)_70%,black_86%,rgb(0_0_0/0.7)_94%,transparent_100%),linear-gradient(to_bottom,transparent,rgb(0_0_0/0.7)_5%,black_12%,black_86%,rgb(0_0_0/0.7)_94%,transparent)] lg:[mask-composite:intersect] lg:[clip-path:inset(0_0_0_4px)]'
                 />
 
                 <div className='flex max-w-2xl flex-col gap-6 justify-self-center lg:justify-self-start'>

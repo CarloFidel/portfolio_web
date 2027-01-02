@@ -44,7 +44,7 @@ const Works = () => {
       {view === "list" ? (
         <WorksList />
       ) : (
-        <ul className="mt-8 grid grid-cols-2 justify-items-center gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-10">
+        <ul className="mt-8 grid grid-cols-2 justify-items-center gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-10">
           {POSTERS.map((project, index) => (
             <motion.li
               key={project.id}

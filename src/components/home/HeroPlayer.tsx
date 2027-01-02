@@ -256,7 +256,8 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
                 onEnded={() => select((index + 1) % TRACKS.length)}
             />
 
-            <div className="flex items-center gap-2 rounded-2xl p-3 max-md:border max-md:border-title/15 max-md:backdrop-blur-[3px] lg:p-0">
+            {/* En móvil y tablet solo los dos botones, en las esquinas inferiores de la foto */}
+            <div className="flex items-center gap-2 rounded-2xl p-3 max-lg:justify-between max-lg:p-0 lg:p-0">
                 {/* En escritorio es más grande que el resto: el punto de mayor peso del reproductor */}
                 <div className="relative shrink-0">
                     {!hasPlayed && !reduceMotion && (
@@ -272,12 +273,12 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
                         type="button"
                         onClick={toggle}
                         aria-label={`${playing ? messages.ui.pause : messages.ui.play} ${track.title}`}
-                        className={`${BUTTON_CLASS} lg:size-12! lg:hover:scale-105 lg:transition-[background-color,scale]`}
+                        className={`${BUTTON_CLASS} max-lg:size-11! max-lg:border max-lg:border-title/20 max-lg:bg-background/40 max-lg:backdrop-blur-[3px] lg:size-12! lg:hover:scale-105 lg:transition-[background-color,scale]`}
                     >
                         <MorphIcon icon={playing ? Pause : Play} reducedMotion="user" size={18} strokeWidth={1} aria-hidden="true" />
                     </button>
                 </div>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 max-lg:hidden">
                     <p className="truncate font-serif text-xl leading-tight text-title">{track.title}</p>
                     <p className="truncate text-xs uppercase tracking-widest text-title/75 lg:text-title">{track.project}</p>
                 </div>
@@ -287,7 +288,7 @@ export const HeroPlayer = ({ lineSlot }: Props) => {
                         onClick={() => setListOpen((open) => !open)}
                     aria-expanded={listOpen}
                     aria-label={messages.ui.listView}
-                    className={`${BUTTON_CLASS} size-7! transition-[background-color,color,rotate] duration-300 aria-expanded:rotate-90 aria-expanded:bg-title! aria-expanded:text-background!`}
+                    className={`${BUTTON_CLASS} size-7! max-lg:size-11! max-lg:border max-lg:border-title/20 max-lg:bg-background/40 max-lg:backdrop-blur-[3px] transition-[background-color,color,rotate] duration-300 aria-expanded:rotate-90 aria-expanded:bg-title! aria-expanded:text-background!`}
                 >
                     <MorphIcon icon={listOpen ? X : ListMusic} reducedMotion="user" size={14} strokeWidth={1.} aria-hidden="true" />
                 </button>

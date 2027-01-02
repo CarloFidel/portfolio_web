@@ -23,7 +23,7 @@ export const SelectedWorksSection = () => {
           {SELECTED_WORKS.length} {messages.sections.projects}
         </p>
       </div>
-      <div className='grid grid-cols-2 md:grid-cols-3 lg:hidden gap-6 w-full'>
+      <div className='grid grid-cols-2 md:grid-cols-4 lg:hidden gap-6 md:gap-4 w-full'>
         {SELECTED_WORKS.map((work, index) => (
           <CustomCard key={index} id={work.id} title={work.title} url={work.img} size="medium" type="vertical" />
         ))}

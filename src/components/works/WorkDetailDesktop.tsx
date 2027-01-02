@@ -64,8 +64,8 @@ export const WorkDetailDesktop = ({ project }: { project: Poster }) => {
                         <motion.h1
                             id="desktop-project-title"
                             className="font-serif text-[clamp(4rem,5.5vw,7rem)] leading-none text-title"
-                            initial={reduceMotion ? false : { opacity: 0, x: 15 }}
-                            animate={{ opacity: 1, x: 0 }}
+                            initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+                            animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.12, ease: "easeOut" }}
                         >
                             {project.title}
